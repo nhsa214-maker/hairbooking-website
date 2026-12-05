@@ -6,8 +6,8 @@
 
 /* Bloom brand tokens. Change these to re-skin the whole site. */
 @theme {
-  --font-sans: "Jost", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Bodoni Moda", "Didot", "Bodoni 72", ui-serif, Georgia, serif;
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", "Bodoni Moda", "Didot", "Bodoni 72", ui-serif, Georgia, serif;
 
   --color-shell: #faf6f2;      /* page background */
   --color-cream: #fffdfb;      /* cards */

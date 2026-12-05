@@ -31,54 +31,54 @@
     "salon": {
       "name": "Bloom Hair & Spa",
       "short": "Bloom",
-      "street": "48 Burns Court",
-      "city": "Sarasota, FL 34236",
-      "phone": "(941) 555-0173",
-      "phoneHref": "+19415550173",
+      "street": "123 Võ Văn Ngân",
+      "city": "Thủ Đức, TP. Hồ Chí Minh",
+      "phone": "0909 123 456",
+      "phoneHref": "+84909123456",
       "email": "hello@bloomhairspa.example",
-      "currency": "USD",
-      "locale": "en-US"
+      "currency": "VND",
+      "locale": "vi-VN"
     },
     "hours": [
       {
         "day": 0,
-        "label": "Sunday",
+        "label": "Chủ nhật",
         "open": "10:00",
         "close": "16:00"
       },
       {
         "day": 1,
-        "label": "Monday",
+        "label": "Thứ Hai",
         "open": null,
         "close": null
       },
       {
         "day": 2,
-        "label": "Tuesday",
+        "label": "Thứ Ba",
         "open": "09:00",
         "close": "19:00"
       },
       {
         "day": 3,
-        "label": "Wednesday",
+        "label": "Thứ Tư",
         "open": "09:00",
         "close": "19:00"
       },
       {
         "day": 4,
-        "label": "Thursday",
+        "label": "Thứ Năm",
         "open": "09:00",
         "close": "20:00"
       },
       {
         "day": 5,
-        "label": "Friday",
+        "label": "Thứ Sáu",
         "open": "09:00",
         "close": "19:00"
       },
       {
         "day": 6,
-        "label": "Saturday",
+        "label": "Thứ Bảy",
         "open": "08:30",
         "close": "17:00"
       }
@@ -86,238 +86,162 @@
     "categories": [
       {
         "id": "hair",
-        "label": "Hair",
-        "blurb": "Precision cuts and soft, lived-in shapes, finished with a blowout."
+        "label": "Tóc",
+        "blurb": "Cắt tóc tỉ mỉ, tạo kiểu tự nhiên và hoàn thiện bằng sấy tạo phồng."
       },
       {
         "id": "colour",
-        "label": "Color",
-        "blurb": "Hand-painted balayage, glossing and gray blending with low-ammonia color."
+        "label": "Nhuộm",
+        "blurb": "Balayage vẽ tay, phủ bóng và nhuộm phủ bạc với sản phẩm ít amoniac."
       },
       {
         "id": "nails",
-        "label": "Nails",
-        "blurb": "Unhurried manicures and pedicures with vegan, 10-free polishes."
-      },
-      {
-        "id": "skin",
-        "label": "Skin",
-        "blurb": "Facials, brows and lashes using plant-based actives."
-      },
-      {
-        "id": "massage",
-        "label": "Massage",
-        "blurb": "Deep, restorative bodywork in our candlelit treatment rooms."
+        "label": "Móng",
+        "blurb": "Chăm sóc móng thư thái với sơn thuần chay, không chứa 10 thành phần gây hại."
       }
     ],
     "services": [
       {
         "id": "signature-cut",
         "cat": "hair",
-        "name": "Signature cut & finish",
+        "name": "Cắt tóc đặc trưng & tạo kiểu",
         "mins": 60,
-        "price": 85,
-        "desc": "Consultation, wash with scalp massage, precision cut and a lasting blowout.",
+        "price": 450000,
+        "desc": "Tư vấn, gội đầu, cắt tỉ mỉ và sấy tạo kiểu bền đẹp.",
         "signature": true
       },
       {
         "id": "restyle",
         "cat": "hair",
-        "name": "Restyle consultation & cut",
+        "name": "Tư vấn đổi kiểu & cắt tóc",
         "mins": 75,
-        "price": 110,
-        "desc": "For a big change: a longer consultation, a new shape and styling lesson."
+        "price": 600000,
+        "desc": "Dành cho thay đổi lớn: tư vấn kỹ hơn, tạo kiểu tóc mới và hướng dẫn tự tạo kiểu."
       },
       {
         "id": "blow-dry",
         "cat": "hair",
-        "name": "Blowout & style",
+        "name": "Sấy tạo kiểu",
         "mins": 45,
-        "price": 55,
-        "desc": "Smooth, bouncy or undone waves that hold for days."
+        "price": 300000,
+        "desc": "Tóc suôn mượt, bồng bềnh hoặc gợn sóng tự nhiên, giữ nếp nhiều ngày."
       },
       {
         "id": "short-cut",
         "cat": "hair",
-        "name": "Short cut & clipper work",
+        "name": "Cắt tóc ngắn & tông đơ",
         "mins": 30,
-        "price": 45,
-        "desc": "Crops, fades and cleanups, finished with a styling product."
+        "price": 250000,
+        "desc": "Cắt ngắn, fade và chỉnh sửa gọn gàng, hoàn thiện với sản phẩm tạo kiểu."
       },
       {
         "id": "event-styling",
         "cat": "hair",
-        "name": "Bridal & event styling",
+        "name": "Tạo kiểu dự tiệc",
         "mins": 90,
-        "price": 175,
-        "desc": "Updos and soft waves for weddings and occasions, with a trial on request."
+        "price": 900000,
+        "desc": "Búi tóc và uốn sóng mềm mại cho tiệc cưới, sự kiện; có thể hẹn làm thử."
       },
       {
         "id": "balayage",
         "cat": "colour",
         "name": "Balayage",
         "mins": 180,
-        "price": 260,
-        "desc": "Hand-painted, sun-kissed brightness that grows out softly. Includes gloss and blowout.",
+        "price": 1500000,
+        "desc": "Nhuộm balayage vẽ tay bắt sáng tự nhiên, chân tóc mọc ra vẫn hài hòa; gồm phủ bóng và sấy tạo kiểu.",
         "signature": true
       },
       {
         "id": "full-colour",
         "cat": "colour",
-        "name": "Full color",
+        "name": "Nhuộm toàn bộ",
         "mins": 105,
-        "price": 145,
-        "desc": "All-over tint from root to tip, with a bond-building treatment."
+        "price": 850000,
+        "desc": "Nhuộm màu từ chân đến ngọn tóc, kèm liệu trình phục hồi liên kết tóc."
       },
       {
         "id": "root-touch-up",
         "cat": "colour",
-        "name": "Root touch-up",
+        "name": "Nhuộm chân tóc",
         "mins": 75,
-        "price": 95,
-        "desc": "Regrowth and gray coverage up to 1 inch."
+        "price": 550000,
+        "desc": "Dặm phần chân tóc mới mọc và phủ bạc với độ dài tối đa 2,5 cm."
       },
       {
         "id": "half-highlights",
         "cat": "colour",
-        "name": "Partial highlights",
+        "name": "Nhuộm highlight một phần",
         "mins": 120,
-        "price": 165,
-        "desc": "Foil highlights through the top and sides for brightness around the face."
+        "price": 950000,
+        "desc": "Highlight bằng giấy bạc ở phần đỉnh và hai bên, tạo điểm sáng quanh khuôn mặt."
       },
       {
         "id": "gloss",
         "cat": "colour",
-        "name": "Gloss & tone",
+        "name": "Phủ bóng & cân chỉnh sắc độ",
         "mins": 45,
-        "price": 65,
-        "desc": "Refreshes faded color and adds mirror shine between appointments."
+        "price": 400000,
+        "desc": "Làm mới màu tóc phai và tăng độ bóng mượt giữa các lần hẹn."
       },
       {
         "id": "gel-manicure",
         "cat": "nails",
-        "name": "Gel manicure",
+        "name": "Sơn gel móng tay",
         "mins": 50,
-        "price": 50,
-        "desc": "Shape, cuticle care and a chip-free gel finish that lasts two weeks.",
+        "price": 500000,
+        "desc": "Tạo dáng móng, làm gọn viền móng và sơn gel bền màu đến hai tuần.",
         "signature": true
       },
       {
         "id": "classic-manicure",
         "cat": "nails",
-        "name": "Classic manicure",
+        "name": "Chăm sóc móng tay cơ bản",
         "mins": 40,
-        "price": 35,
-        "desc": "Shape, buff, hand massage and your choice of polish."
+        "price": 350000,
+        "desc": "Tạo dáng, đánh bóng móng và sơn màu tùy chọn."
       },
       {
         "id": "spa-pedicure",
         "cat": "nails",
-        "name": "Spa pedicure",
+        "name": "Chăm sóc móng chân thư giãn",
         "mins": 55,
-        "price": 65,
-        "desc": "Warm soak, exfoliation, callus care, massage and polish."
+        "price": 650000,
+        "desc": "Ngâm chân nước ấm, tẩy tế bào chết, xử lý chai sần và sơn móng."
       },
       {
         "id": "nail-art",
         "cat": "nails",
-        "name": "Nail art (add-on)",
+        "name": "Vẽ móng (dịch vụ thêm)",
         "mins": 15,
-        "price": 15,
-        "desc": "Minimal lines, dots or chrome accents on up to four nails."
-      },
-      {
-        "id": "signature-facial",
-        "cat": "skin",
-        "name": "Bloom signature facial",
-        "mins": 60,
-        "price": 130,
-        "desc": "Double cleanse, enzyme peel, extractions, sculpting massage and mask.",
-        "signature": true
-      },
-      {
-        "id": "hydrating-facial",
-        "cat": "skin",
-        "name": "Hydrating facial",
-        "mins": 45,
-        "price": 100,
-        "desc": "A plumping hyaluronic treatment for tired or dehydrated skin."
-      },
-      {
-        "id": "brow-tint",
-        "cat": "skin",
-        "name": "Brow shape & tint",
-        "mins": 30,
-        "price": 40,
-        "desc": "Mapping, wax and tint for full, natural-looking brows."
-      },
-      {
-        "id": "lash-lift",
-        "cat": "skin",
-        "name": "Lash lift & tint",
-        "mins": 50,
-        "price": 85,
-        "desc": "Lifted, darker lashes for six to eight weeks, no extensions needed."
-      },
-      {
-        "id": "swedish-60",
-        "cat": "massage",
-        "name": "Swedish massage, 60 min",
-        "mins": 60,
-        "price": 110,
-        "desc": "Flowing full-body massage with warm oils to release tension."
-      },
-      {
-        "id": "swedish-90",
-        "cat": "massage",
-        "name": "Swedish massage, 90 min",
-        "mins": 90,
-        "price": 155,
-        "desc": "The full-body ritual with extra time for back, neck and scalp."
-      },
-      {
-        "id": "hot-stone",
-        "cat": "massage",
-        "name": "Hot stone massage",
-        "mins": 75,
-        "price": 140,
-        "desc": "Heated basalt stones melt deep muscle tension.",
-        "signature": false
-      },
-      {
-        "id": "scalp-shoulder",
-        "cat": "massage",
-        "name": "Scalp, neck & shoulder",
-        "mins": 30,
-        "price": 55,
-        "desc": "A quick reset for desk-bound shoulders. Easy to add to any visit."
+        "price": 150000,
+        "desc": "Họa tiết đường nét, chấm bi hoặc điểm nhấn ánh kim trên tối đa bốn móng."
       }
     ],
     "levels": [
       {
         "id": "stylist",
-        "label": "Stylist",
+        "label": "Nhà tạo mẫu",
         "multiplier": 1.0,
-        "blurb": "Fully licensed, at least two years on the floor."
+        "blurb": "Được cấp chứng chỉ hành nghề, có ít nhất hai năm kinh nghiệm."
       },
       {
         "id": "senior",
-        "label": "Senior",
+        "label": "Cao cấp",
         "multiplier": 1.2,
-        "blurb": "Five years or more, with advanced color or cutting training."
+        "blurb": "Từ năm năm kinh nghiệm, được đào tạo chuyên sâu về nhuộm hoặc cắt."
       },
       {
         "id": "director",
-        "label": "Director",
+        "label": "Giám đốc sáng tạo",
         "multiplier": 1.4,
-        "blurb": "Our most experienced artists, who also train the team."
+        "blurb": "Những nhà tạo mẫu giàu kinh nghiệm nhất, đồng thời đào tạo cả đội ngũ."
       }
     ],
     "team": [
       {
         "id": "ines",
         "name": "Inès Moreau",
-        "role": "Creative Director",
+        "role": "Giám đốc sáng tạo",
         "level": "director",
         "cats": [
           "hair",
@@ -330,17 +254,17 @@
           5,
           6
         ],
-        "bio": "Founded Bloom in 2016 after a decade in Paris salons. Known for soft, swingy bobs and color that looks like you were born with it.",
+        "bio": "Sáng lập Bloom năm 2016 sau một thập kỷ làm việc tại các salon ở Paris. Nổi tiếng với kiểu tóc bob mềm mại và màu nhuộm tự nhiên như vốn có.",
         "specialties": [
-          "Precision bobs",
-          "Lived-in color",
-          "Bridal hair"
+          "Tóc bob tỉ mỉ",
+          "Màu nhuộm tự nhiên",
+          "Tạo kiểu dự tiệc"
         ]
       },
       {
         "id": "theo",
         "name": "Theo Park",
-        "role": "Senior Stylist",
+        "role": "Nhà tạo mẫu cao cấp",
         "level": "senior",
         "cats": [
           "hair",
@@ -353,17 +277,17 @@
           5,
           6
         ],
-        "bio": "Theo loves texture: shags, curtain bangs and cuts that dry naturally with almost no styling.",
+        "bio": "Theo yêu thích những kiểu tóc giàu kết cấu: tóc shag, mái rèm và kiểu cắt khô tự nhiên mà không cần tạo kiểu nhiều.",
         "specialties": [
-          "Shags & layers",
-          "Curly cuts",
-          "Men's grooming"
+          "Tóc shag & tóc layer",
+          "Cắt tóc xoăn",
+          "Tạo kiểu tóc nam"
         ]
       },
       {
         "id": "amara",
         "name": "Amara Okoye",
-        "role": "Color Specialist",
+        "role": "Chuyên viên nhuộm tóc",
         "level": "senior",
         "cats": [
           "colour",
@@ -376,17 +300,17 @@
           5,
           6
         ],
-        "bio": "A balayage obsessive who paints every head by hand. Amara also leads our color-correction clinic.",
+        "bio": "Amara say mê balayage và tự tay thực hiện từng mái tóc. Cô cũng phụ trách các liệu trình chỉnh sửa màu nhuộm.",
         "specialties": [
           "Balayage",
-          "Color correction",
-          "Gray blending"
+          "Chỉnh sửa màu nhuộm",
+          "Nhuộm phủ bạc tự nhiên"
         ]
       },
       {
         "id": "lucia",
         "name": "Lucia Ferrante",
-        "role": "Stylist",
+        "role": "Nhà tạo mẫu",
         "level": "stylist",
         "cats": [
           "hair"
@@ -397,17 +321,17 @@
           5,
           6
         ],
-        "bio": "Lucia joined from our apprentice academy and has a gift for long, glossy blowouts and event hair.",
+        "bio": "Lucia trưởng thành từ chương trình đào tạo của salon và có sở trường sấy tóc dài bóng mượt, tạo kiểu dự tiệc.",
         "specialties": [
-          "Blowouts",
-          "Event styling",
-          "Long layers"
+          "Sấy tạo kiểu",
+          "Tạo kiểu dự tiệc",
+          "Tóc dài layer"
         ]
       },
       {
         "id": "hana",
         "name": "Hana Kim",
-        "role": "Nail Artist",
+        "role": "Chuyên viên làm móng",
         "level": "senior",
         "cats": [
           "nails"
@@ -420,34 +344,11 @@
           5,
           6
         ],
-        "bio": "Hana's minimal nail art has a waiting list. Expect immaculate cuticles and the cleanest lines in town.",
+        "bio": "Các mẫu vẽ móng tối giản của Hana luôn được khách đặt lịch trước. Bạn sẽ có phần viền móng chỉn chu và đường nét tinh tế.",
         "specialties": [
-          "Gel manicures",
-          "Minimal nail art",
-          "Spa pedicures"
-        ]
-      },
-      {
-        "id": "saoirse",
-        "name": "Saoirse Byrne",
-        "role": "Skin & Massage Therapist",
-        "level": "senior",
-        "cats": [
-          "skin",
-          "massage"
-        ],
-        "days": [
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "bio": "A licensed esthetician and sports massage therapist. Saoirse's signature facial is our most rebooked treatment.",
-        "specialties": [
-          "Facials",
-          "Lash lifts",
-          "Deep tissue massage"
+          "Sơn gel móng tay",
+          "Vẽ móng tối giản",
+          "Chăm sóc móng chân thư giãn"
         ]
       }
     ],
@@ -455,7 +356,7 @@
       {
         "id": "honey-balayage",
         "cat": "colour",
-        "title": "Honey balayage",
+        "title": "Balayage màu mật ong",
         "by": "amara",
         "palette": [
           "#3b2418",
@@ -467,7 +368,7 @@
       {
         "id": "copper-gloss",
         "cat": "colour",
-        "title": "Copper gloss",
+        "title": "Tóc ánh đồng bóng mượt",
         "by": "amara",
         "palette": [
           "#5a2414",
@@ -479,7 +380,7 @@
       {
         "id": "ash-blonde",
         "cat": "colour",
-        "title": "Soft ash blonde",
+        "title": "Vàng tro nhẹ nhàng",
         "by": "ines",
         "palette": [
           "#6d6152",
@@ -491,7 +392,7 @@
       {
         "id": "french-bob",
         "cat": "cuts",
-        "title": "French bob with bangs",
+        "title": "Tóc bob Pháp mái bằng",
         "by": "ines",
         "palette": [
           "#1c1411",
@@ -503,7 +404,7 @@
       {
         "id": "curly-shag",
         "cat": "cuts",
-        "title": "Curly shag",
+        "title": "Tóc shag xoăn",
         "by": "theo",
         "palette": [
           "#1e1410",
@@ -515,7 +416,7 @@
       {
         "id": "textured-crop",
         "cat": "cuts",
-        "title": "Textured crop",
+        "title": "Tóc ngắn tạo kết cấu",
         "by": "theo",
         "palette": [
           "#141012",
@@ -527,7 +428,7 @@
       {
         "id": "garden-updo",
         "cat": "bridal",
-        "title": "Garden party updo",
+        "title": "Tóc búi dự tiệc ngoài vườn",
         "by": "lucia",
         "palette": [
           "#4a2c1c",
@@ -539,7 +440,7 @@
       {
         "id": "bridal-waves",
         "cat": "bridal",
-        "title": "Hollywood bridal waves",
+        "title": "Tóc sóng Hollywood dự tiệc",
         "by": "lucia",
         "palette": [
           "#5a3a22",
@@ -551,7 +452,7 @@
       {
         "id": "milky-nude",
         "cat": "nails",
-        "title": "Milky nude gel",
+        "title": "Sơn gel màu nude sữa",
         "by": "hana",
         "palette": [
           "#f3ddd5",
@@ -563,7 +464,7 @@
       {
         "id": "chrome-tips",
         "cat": "nails",
-        "title": "Chrome French tips",
+        "title": "Đầu móng kiểu Pháp ánh kim",
         "by": "hana",
         "palette": [
           "#f4e9e4",
@@ -571,73 +472,45 @@
           "#ffffff"
         ],
         "kind": "nails"
-      },
-      {
-        "id": "glass-skin",
-        "cat": "skin",
-        "title": "Glass-skin facial glow",
-        "by": "saoirse",
-        "palette": [
-          "#f4d3bd",
-          "#f9e2d2",
-          "#ffffff"
-        ],
-        "kind": "skin"
-      },
-      {
-        "id": "lash-lift-look",
-        "cat": "skin",
-        "title": "Lifted lashes & laminated brows",
-        "by": "saoirse",
-        "palette": [
-          "#efcaa6",
-          "#2a1c16",
-          "#7a3e5b"
-        ],
-        "kind": "lashes"
       }
     ],
     "lookCategories": [
       {
         "id": "colour",
-        "label": "Color"
+        "label": "Nhuộm"
       },
       {
         "id": "cuts",
-        "label": "Cuts"
+        "label": "Kiểu cắt"
       },
       {
         "id": "bridal",
-        "label": "Bridal"
+        "label": "Tạo kiểu dự tiệc"
       },
       {
         "id": "nails",
-        "label": "Nails"
-      },
-      {
-        "id": "skin",
-        "label": "Skin"
+        "label": "Nail"
       }
     ],
     "giftAmounts": [
-      50,
-      75,
-      100,
-      150,
-      250
+      500000,
+      750000,
+      1000000,
+      1500000,
+      2500000
     ],
     "giftDesigns": [
       {
         "id": "petal",
-        "label": "Petal"
+        "label": "Cánh hoa"
       },
       {
         "id": "sage",
-        "label": "Sage"
+        "label": "Xanh xô thơm"
       },
       {
         "id": "noir",
-        "label": "Noir"
+        "label": "Đen huyền"
       }
     ]
   };
@@ -702,12 +575,12 @@
   var memberById = {}; BLOOM.team.forEach(function (t) { memberById[t.id] = t; });
   var levelById = {}; BLOOM.levels.forEach(function (l) { levelById[l.id] = l; });
 
-  // Prices in the salon's currency and locale (BLOOM.salon), e.g. "$55" or "$55.50".
+  // Giá theo tiền tệ và ngôn ngữ của salon (BLOOM.salon).
   function money(n) {
     var whole = Math.round(n * 100) % 100 === 0;
     return new Intl.NumberFormat(BLOOM.salon.locale, { style: 'currency', currency: BLOOM.salon.currency, minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(n);
   }
-  // "No amount yet" in the same currency and locale, e.g. "$—": money(0) with the number replaced by a dash.
+  // Hiển thị dấu gạch ngang theo định dạng tiền tệ của salon khi chưa có số tiền.
   function noAmount() {
     var dashed = false;
     return new Intl.NumberFormat(BLOOM.salon.locale, { style: 'currency', currency: BLOOM.salon.currency, maximumFractionDigits: 0 }).formatToParts(0).map(function (p) {
@@ -719,15 +592,15 @@
   }
   function duration(m) {
     var h = Math.floor(m / 60), mm = m % 60;
-    if (h && mm) return h + ' hr ' + mm + ' min';
-    return h ? h + ' hr' : mm + ' min';
+    if (h && mm) return h + ' giờ ' + mm + ' phút';
+    return h ? h + ' giờ' : mm + ' phút';
   }
   function toMin(hhmm) { var p = hhmm.split(':'); return +p[0] * 60 + +p[1]; }
-  function hhmm(min) { var h = Math.floor(min / 60); return (h % 12 || 12) + ':' + String(min % 60).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); }
+  function hhmm(min) { var h = Math.floor(min / 60); return String(h).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); }
   function dateKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  var DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  var MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function longDate(d) { return DAY[d.getDay()] + ', ' + MONTH[d.getMonth()] + ' ' + d.getDate(); }
+  var DAY = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  var MONTH = ['tháng 1', 'tháng 2', 'tháng 3', 'tháng 4', 'tháng 5', 'tháng 6', 'tháng 7', 'tháng 8', 'tháng 9', 'tháng 10', 'tháng 11', 'tháng 12'];
+  function longDate(d) { return DAY[d.getDay()] + ', ngày ' + d.getDate() + ' ' + MONTH[d.getMonth()]; }
 
   // Price of a service with a team member of a given level (hair and color scale by level).
   function priceFor(service, levelId) {
@@ -874,16 +747,16 @@
     var today = BLOOM.hours[now.getDay()];
     var mins = now.getHours() * 60 + now.getMinutes();
     if (today.open && mins >= toMin(today.open) && mins < toMin(today.close)) {
-      return { open: true, text: 'Open now · until ' + hhmm(toMin(today.close)) };
+      return { open: true, text: 'Đang mở cửa · đến ' + hhmm(toMin(today.close)) };
     }
     for (var i = 0; i < 8; i++) {
       var d = new Date(now); d.setDate(now.getDate() + i);
       var h = BLOOM.hours[d.getDay()];
       if (!h.open || (i === 0 && mins >= toMin(h.open))) continue;
-      var when = i === 0 ? 'today' : i === 1 ? 'tomorrow' : DAY[d.getDay()];
-      return { open: false, text: 'Closed · opens ' + when + ' at ' + hhmm(toMin(h.open)) };
+      var when = i === 0 ? 'hôm nay' : i === 1 ? 'ngày mai' : DAY[d.getDay()];
+      return { open: false, text: 'Đã đóng cửa · mở cửa ' + when + ' lúc ' + hhmm(toMin(h.open)) };
     }
-    return { open: false, text: 'Closed' };
+    return { open: false, text: 'Đã đóng cửa' };
   }
   function paintOpen() {
     var status = openStatus(new Date());
@@ -909,7 +782,7 @@
     var range = $('[data-ba-range]', ba);
     function update() {
       ba.style.setProperty('--pos', range.value + '%');
-      range.setAttribute('aria-valuetext', 'Showing ' + range.value + '% before');
+      range.setAttribute('aria-valuetext', 'Đang hiển thị ' + range.value + '% ảnh trước khi làm');
     }
     range.addEventListener('input', update);
     update();
@@ -922,20 +795,35 @@
   var services = $('[data-services]');
   if (services) {
     var chips = $$('[data-filter]', services);
+    chips.forEach(function (chip) {
+      var cat = chip.getAttribute('data-filter');
+      chip.hidden = cat !== 'all' && !BLOOM.categories.some(function (c) { return c.id === cat; });
+    });
+    $$('a[href*="service="]', services).forEach(function (link) {
+      var match = /[?&]service=([^&]+)/.exec(link.href);
+      var service = match && serviceById[decodeURIComponent(match[1])];
+      if (!service) return;
+      var meta = link.closest('.service-meta');
+      var values = meta && $$('span', meta);
+      var price = values && values[1];
+      if (price) price.textContent = (service.cat === 'hair' || service.cat === 'colour' ? 'Từ ' : '') + money(service.price);
+    });
     var setServiceFilter = function (cat) {
       chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === cat)); });
       var count = 0;
       $$('[data-service-group]', services).forEach(function (g) {
-        var match = cat === 'all' || g.getAttribute('data-service-group') === cat;
+        var group = g.getAttribute('data-service-group');
+        var supported = BLOOM.categories.some(function (c) { return c.id === group; });
+        var match = supported && (cat === 'all' || group === cat);
         g.hidden = !match;
         if (match) { count += $$('li', g).length; show(g); }
       });
-      var label = cat === 'all' ? '' : ' in ' + BLOOM.categories.filter(function (c) { return c.id === cat; })[0].label;
-      $('[data-services-count]', services).textContent = count + ' treatment' + (count === 1 ? '' : 's') + label;
+      var label = cat === 'all' ? '' : ' · ' + BLOOM.categories.filter(function (c) { return c.id === cat; })[0].label;
+      $('[data-services-count]', services).textContent = count + ' dịch vụ' + label;
     };
     chips.forEach(function (c) { c.addEventListener('click', function () { setServiceFilter(c.getAttribute('data-filter')); }); });
     var wanted = params.get('category');
-    if (wanted && BLOOM.categories.some(function (c) { return c.id === wanted; })) setServiceFilter(wanted);
+    setServiceFilter(wanted && BLOOM.categories.some(function (c) { return c.id === wanted; }) ? wanted : 'all');
   }
 
   /* ------------------------------------------------------------------
@@ -954,7 +842,7 @@
           card.hidden = !match;
           if (match) { n++; show(card); }
         });
-        $('[data-team-count]', teamWrap).textContent = n + (n === 1 ? ' person' : ' people');
+        $('[data-team-count]', teamWrap).textContent = n + ' chuyên viên';
       });
     });
   }
@@ -996,7 +884,7 @@
         if (match) show(li);
       });
       var n = visibleItems().length;
-      $('[data-gallery-count]', gallery).textContent = n + (n === 1 ? ' look' : ' looks');
+      $('[data-gallery-count]', gallery).textContent = n + ' mẫu tóc';
       $('[data-gallery-empty]', gallery).classList.toggle('hidden', !(onlySaved && n === 0));
     };
     $$('[data-look-filter]', gallery).forEach(function (chip, i, all) {
@@ -1029,15 +917,15 @@
       var member = memberById[look.by];
       var img = $('[data-lightbox-img]', dialog);
       img.src = 'assets/img/looks/' + look.id + '.svg';
-      img.alt = look.title + ' by ' + member.name;
+      img.alt = look.title + ' — thực hiện bởi ' + member.name;
       $('[data-lightbox-title]', dialog).textContent = look.title;
-      $('[data-lightbox-by]', dialog).textContent = 'by ' + member.name;
+      $('[data-lightbox-by]', dialog).textContent = 'Thực hiện bởi ' + member.name;
       $('[data-lightbox-cat]', dialog).textContent = BLOOM.lookCategories.filter(function (c) { return c.id === look.cat; })[0].label;
       $('[data-lightbox-index]', dialog).textContent = current + 1;
       $('[data-lightbox-total]', dialog).textContent = list.length;
       var book = $('[data-lightbox-book]', dialog);
       book.href = 'book.html?stylist=' + member.id;
-      book.textContent = 'Book with ' + member.name.split(' ')[0];
+      book.textContent = 'Đặt lịch với ' + member.name.split(' ')[0];
     };
     $$('[data-look-open]', gallery).forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1083,6 +971,17 @@
     var back = $('[data-back]', form), next = $('[data-next]', form);
     var selected = function () { return $$('input[name="services"]:checked', form).map(function (i) { return i.value; }); };
     var totalMins = function () { return selected().reduce(function (s, id) { return s + serviceById[id].mins; }, 0); };
+    $$('input[name="services"]', form).forEach(function (input) {
+      var item = input.closest('li');
+      var service = serviceById[input.value];
+      if (!service) { item.hidden = true; return; }
+      var price = $('.option-body .flex > .text-sm', item);
+      if (price) price.textContent = (service.cat === 'hair' || service.cat === 'colour' ? 'Từ ' : '') + money(service.price);
+    });
+    $$('fieldset', form).forEach(function (fieldset) {
+      var inputs = $$('input[name="services"]', fieldset);
+      if (inputs.length) fieldset.hidden = !inputs.some(function (input) { return hasOwn(serviceById, input.value); });
+    });
     var setError = function (name, msg) {
       var el = $('[data-error="' + name + '"]', form);
       if (el) el.textContent = msg || '';
@@ -1116,15 +1015,15 @@
       list.innerHTML = ids.length ? ids.map(function (id) {
         var s = serviceById[id];
         var scaled = s.cat === 'hair' || s.cat === 'colour';
-        return '<li class="flex justify-between gap-4"><span>' + esc(s.name) + '</span><span>' + (scaled && !level ? 'from ' : '') + money(priceFor(s, level)) + '</span></li>';
-      }).join('') : '<li class="text-mute">No treatments chosen yet.</li>';
-      var who = state.member ? memberById[state.member].name : state.stylist === 'any' ? 'Anyone available' : memberById[state.stylist].name;
+        return '<li class="flex justify-between gap-4"><span>' + esc(s.name) + '</span><span>' + (scaled && !level ? 'Từ ' : '') + money(priceFor(s, level)) + '</span></li>';
+      }).join('') : '<li class="text-mute">Bạn chưa chọn dịch vụ nào.</li>';
+      var who = state.member ? memberById[state.member].name : state.stylist === 'any' ? 'Nhà tạo mẫu phù hợp' : memberById[state.stylist].name;
       $('[data-summary-stylist]', booking).textContent = who;
-      $('[data-summary-when]', booking).textContent = state.date && state.slot !== null ? longDate(state.date) + ', ' + hhmm(state.slot) : 'Not chosen';
+      $('[data-summary-when]', booking).textContent = state.date && state.slot !== null ? longDate(state.date) + ', ' + hhmm(state.slot) : 'Chưa chọn';
       $('[data-summary-duration]', booking).textContent = duration(totalMins());
       var total = ids.reduce(function (sum, id) { return sum + priceFor(serviceById[id], level); }, 0);
       var approx = !level && ids.some(function (id) { var c = serviceById[id].cat; return c === 'hair' || c === 'colour'; });
-      $('[data-summary-total]', booking).textContent = (approx ? 'from ' : '') + money(total);
+      $('[data-summary-total]', booking).textContent = (approx ? 'Từ ' : '') + money(total);
     };
 
     var renderStylists = function () {
@@ -1133,9 +1032,9 @@
       if (state.stylist !== 'any' && !eligible.some(function (m) { return m.id === state.stylist; })) { state.stylist = 'any'; paintSummary(); }
       var help = $('[data-stylist-help]', form);
       help.textContent = eligible.length
-        ? 'Everyone below can do all of your treatments. Hair and color prices depend on level.'
-        : 'Your treatments need more than one specialist, so we\'ll book a small team back to back.';
-      var options = [{ id: 'any', name: eligible.length ? 'Anyone available' : 'Best available team', meta: eligible.length ? 'Fastest way to get a time' : 'Specialists for each treatment' }]
+        ? 'Các nhà tạo mẫu dưới đây đều có thể thực hiện tất cả dịch vụ bạn đã chọn. Giá dịch vụ tóc và nhuộm tùy theo cấp độ.'
+        : 'Các dịch vụ bạn chọn cần nhiều chuyên viên, salon sẽ sắp xếp một nhóm thực hiện lần lượt.';
+      var options = [{ id: 'any', name: eligible.length ? 'Nhà tạo mẫu phù hợp' : 'Nhóm chuyên viên phù hợp nhất', meta: eligible.length ? 'Cách nhanh nhất để chọn giờ' : 'Chuyên viên phù hợp cho từng dịch vụ' }]
         .concat(eligible.map(function (m) { return { id: m.id, name: m.name, meta: m.role + ' · ' + levelById[m.level].label }; }));
       $('[data-stylist-list]', form).innerHTML = options.map(function (o) {
         var avatar = o.id === 'any'
@@ -1159,7 +1058,7 @@
         if (available && !firstOpen) firstOpen = d;
         var selectedDay = state.date && dateKey(state.date) === dateKey(d);
         html += '<button type="button" class="date-btn" data-date="' + dateKey(d) + '" aria-pressed="' + Boolean(selectedDay) + '"' + (available ? '' : ' disabled') +
-          ' aria-label="' + longDate(d) + (available ? '' : ', unavailable') + '"><span class="text-xs uppercase tracking-[0.14em]">' + DAY[d.getDay()] +
+          ' aria-label="' + longDate(d) + (available ? '' : ', không còn lịch trống') + '"><span class="text-xs uppercase tracking-[0.14em]">' + DAY[d.getDay()] +
           '</span><span class="font-display text-xl">' + d.getDate() + '</span><span class="text-xs">' + MONTH[d.getMonth()] + '</span></button>';
       }
       list.innerHTML = html;
@@ -1180,7 +1079,7 @@
       var empty = $('[data-slot-empty]', form);
       if (!state.date) { box.innerHTML = ''; empty.hidden = false; return; }
       var slots = slotsFor(state.date, selected(), state.stylist, new Date());
-      $('[data-slot-heading]', form).textContent = 'Available times on ' + longDate(state.date);
+      $('[data-slot-heading]', form).textContent = 'Giờ còn trống ngày ' + longDate(state.date);
       empty.hidden = slots.length > 0;
       box.innerHTML = slots.map(function (s) {
         return '<button type="button" class="slot" data-slot="' + s.start + '" data-member="' + (s.member || '') + '" aria-pressed="' + (state.slot === s.start) + '">' + hhmm(s.start) + '</button>';
@@ -1198,17 +1097,17 @@
 
     var renderReview = function () {
       var ids = selected();
-      var who = state.member ? memberById[state.member].name : (state.stylist === 'any' ? 'Best available team' : memberById[state.stylist].name);
+      var who = state.member ? memberById[state.member].name : (state.stylist === 'any' ? 'Nhóm chuyên viên phù hợp nhất' : memberById[state.stylist].name);
       var rows = [
-        ['Treatments', ids.map(function (id) { return serviceById[id].name; }).join(', '), 1],
-        ['With', who, 2],
-        ['When', longDate(state.date) + ' at ' + hhmm(state.slot) + ' (' + duration(totalMins()) + ')', 3],
-        ['Your details', form.elements.name.value.trim() + ', ' + form.elements.email.value.trim() + ', ' + form.elements.phone.value.trim(), 4]
+        ['Dịch vụ', ids.map(function (id) { return serviceById[id].name; }).join(', '), 1],
+        ['Nhân viên', who, 2],
+        ['Thời gian', longDate(state.date) + ' lúc ' + hhmm(state.slot) + ' (' + duration(totalMins()) + ')', 3],
+        ['Thông tin của bạn', form.elements.name.value.trim() + ', ' + form.elements.email.value.trim() + ', ' + form.elements.phone.value.trim(), 4]
       ];
       $('[data-review]', form).innerHTML = rows.map(function (r) {
         return '<div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-4"><dt class="text-sm text-mute">' + r[0] + '</dt><dd class="min-w-0 break-words">' +
           esc(r[1]) +
-          '</dd><dd><button type="button" class="text-link text-sm" data-goto="' + r[2] + '">Change<span class="sr-only"> ' + r[0].toLowerCase() + '</span></button></dd></div>';
+          '</dd><dd><button type="button" class="text-link text-sm" data-goto="' + r[2] + '">Thay đổi<span class="sr-only"> ' + r[0].toLowerCase() + '</span></button></dd></div>';
       }).join('');
       $$('[data-goto]', form).forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-goto')); }); });
     };
@@ -1222,7 +1121,7 @@
         li.classList.toggle('is-done', i < n);
       });
       back.hidden = n === 1;
-      next.textContent = n === 5 ? 'Confirm booking' : 'Continue';
+      next.textContent = n === 5 ? 'Xác nhận đặt lịch' : 'Tiếp tục';
       if (n === 2) renderStylists();
       if (n === 3) renderDates();
       if (n === 5) renderReview();
@@ -1235,21 +1134,21 @@
     var validate = function (n) {
       if (n === 1) {
         var none = selected().length === 0;
-        setError('services', none ? 'Choose at least one treatment to continue.' : '');
+        setError('services', none ? 'Vui lòng chọn ít nhất một dịch vụ để tiếp tục.' : '');
         return !none;
       }
       if (n === 3) {
-        if (state.slot === null) { setError('slot', 'Choose a time to continue.'); return false; }
+        if (state.slot === null) { setError('slot', 'Vui lòng chọn giờ hẹn để tiếp tục.'); return false; }
         return true;
       }
       if (n === 4) {
         var f = form.elements, ok = true, first = null;
         var check = function (name, msg) { setError(name, msg); if (msg) { ok = false; first = first || f[name]; } };
         var name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.replace(/[\s()+-]/g, '');
-        check('name', name.length < 2 ? 'Please enter your full name.' : '');
-        check('email', !email ? 'Please enter your email address.' : !EMAIL.test(email) ? 'Enter an email like name@example.com.' : '');
-        check('phone', !phone ? 'Please enter a cell phone number.' : !/^\d{10,15}$/.test(phone) ? 'Enter a valid cell phone number (10 to 15 digits).' : '');
-        check('policy', f.policy.checked ? '' : 'Please agree to the cancellation policy.');
+        check('name', name.length < 2 ? 'Vui lòng nhập họ tên đầy đủ.' : '');
+        check('email', !email ? 'Vui lòng nhập địa chỉ email.' : !EMAIL.test(email) ? 'Vui lòng nhập email hợp lệ, ví dụ ten@vidu.com.' : '');
+        check('phone', !phone ? 'Vui lòng nhập số điện thoại.' : !/^\d{10,15}$/.test(phone) ? 'Vui lòng nhập số điện thoại hợp lệ gồm 10 đến 15 chữ số.' : '');
+        check('policy', f.policy.checked ? '' : 'Vui lòng đồng ý với chính sách hủy lịch.');
         if (first) first.focus();
         return ok;
       }
@@ -1262,9 +1161,9 @@
       if (f.remember.checked) store.set(DETAILS_KEY, { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() });
       else store.remove(DETAILS_KEY);
       var done = $('[data-booking-done]', booking);
-      var who = state.member ? ' with ' + memberById[state.member].name.split(' ')[0] : '';
+      var who = state.member ? ' với ' + memberById[state.member].name.split(' ')[0] : '';
       $('[data-done-name]', done).textContent = f.name.value.trim().split(' ')[0];
-      $('[data-done-summary]', done).textContent = selected().map(function (id) { return serviceById[id].name; }).join(', ') + who + ' on ' + longDate(state.date) + ' at ' + hhmm(state.slot) + '.';
+      $('[data-done-summary]', done).textContent = selected().map(function (id) { return serviceById[id].name; }).join(', ') + who + ' vào ' + longDate(state.date) + ' lúc ' + hhmm(state.slot) + '.';
       $('[data-done-ref]', done).textContent = makeRef();
       $('[data-done-email]', done).textContent = f.email.value.trim();
       $('.steps', booking).hidden = true;
@@ -1317,7 +1216,18 @@
     var maxDate = new Date(); maxDate.setFullYear(maxDate.getFullYear() + 1);
     gf.date.min = todayKey; gf.date.max = dateKey(maxDate);
 
-    var GIFT_MIN = 25, GIFT_MAX = 500; // custom amount limits (also the custom field's min and max)
+    var GIFT_MIN = 250000, GIFT_MAX = 5000000; // custom amount limits (also the custom field's min and max)
+    var presetInputs = $$('input[name="amount"]', gForm).filter(function (input) { return input.value !== 'custom'; });
+    presetInputs.forEach(function (input, i) {
+      var value = BLOOM.giftAmounts[i];
+      input.value = value;
+      var label = input.closest('label').querySelector('.amount-body');
+      if (label) label.textContent = money(value);
+    });
+    gf.custom.min = GIFT_MIN;
+    gf.custom.max = GIFT_MAX;
+    var customLabel = $('label[for="g-custom"]', gForm);
+    if (customLabel) customLabel.textContent = 'Số tiền (từ ' + money(GIFT_MIN) + ' đến ' + money(GIFT_MAX) + ')';
     var amount = function () {
       var v = gForm.querySelector('input[name="amount"]:checked').value;
       if (v !== 'custom') return +v;
@@ -1338,13 +1248,13 @@
       preview.className = 'gift-card gift-card-lg gift-' + design;
       $('[data-preview-amount]', preview).textContent = a ? money(a) : noAmount();
       var to = gf.to.value.trim(), from = gf.from.value.trim(), msg = gf.message.value.trim();
-      $('[data-preview-to]', preview).textContent = 'For ' + (to || 'someone special');
-      $('[data-preview-message]', preview).textContent = msg || 'Your message will appear here.';
-      $('[data-preview-from]', preview).textContent = 'From ' + (from || 'you');
-      $('[data-preview-desc]', giftWrap).textContent = designLabel[design] + ' design, ' + (a ? money(a) : 'no amount yet') + ' gift card for ' + (to || 'someone special') + '.';
+      $('[data-preview-to]', preview).textContent = 'Tặng ' + (to || 'người thương');
+      $('[data-preview-message]', preview).textContent = msg || 'Lời nhắn của bạn sẽ hiển thị tại đây.';
+      $('[data-preview-from]', preview).textContent = 'Người tặng: ' + (from || 'bạn');
+      $('[data-preview-desc]', giftWrap).textContent = 'Thẻ quà tặng ' + designLabel[design] + ', trị giá ' + (a ? money(a) : 'chưa có số tiền') + ', dành tặng ' + (to || 'người thương') + '.';
       $('[data-gift-total]', gForm).textContent = a ? money(a) : noAmount();
       var left = 160 - gf.message.value.length;
-      $('[data-message-count]', gForm).textContent = left + ' character' + (left === 1 ? '' : 's') + ' left';
+      $('[data-message-count]', gForm).textContent = 'Còn ' + left + ' ký tự';
     };
     gForm.addEventListener('input', function (e) {
       if (e.target.getAttribute('aria-invalid')) setGErr(e.target.name, '');
@@ -1356,23 +1266,23 @@
       var first = null;
       var check = function (name, msg) { setGErr(name, msg); if (msg && !first) first = gf[name]; };
       var custom = gForm.querySelector('input[name="amount"]:checked').value === 'custom';
-      check('custom', custom && amount() === null ? 'Enter a whole amount from ' + money(GIFT_MIN) + ' to ' + money(GIFT_MAX) + '.' : '');
-      check('to', gf.to.value.trim() ? '' : "Enter the recipient's name.");
+      check('custom', custom && amount() === null ? 'Vui lòng nhập số tiền nguyên từ ' + money(GIFT_MIN) + ' đến ' + money(GIFT_MAX) + '.' : '');
+      check('to', gf.to.value.trim() ? '' : 'Vui lòng nhập tên người nhận.');
       var te = gf.toEmail.value.trim();
-      check('toEmail', !te ? "Enter the recipient's email." : !EMAIL.test(te) ? 'Enter an email like name@example.com.' : '');
-      check('from', gf.from.value.trim() ? '' : 'Enter your name.');
+      check('toEmail', !te ? 'Vui lòng nhập email của người nhận.' : !EMAIL.test(te) ? 'Vui lòng nhập email hợp lệ, ví dụ ten@vidu.com.' : '');
+      check('from', gf.from.value.trim() ? '' : 'Vui lòng nhập tên của bạn.');
       var me = gf.email.value.trim();
-      check('email', !me ? 'Enter your email for the receipt.' : !EMAIL.test(me) ? 'Enter an email like name@example.com.' : '');
+      check('email', !me ? 'Vui lòng nhập email để nhận biên nhận.' : !EMAIL.test(me) ? 'Vui lòng nhập email hợp lệ, ví dụ ten@vidu.com.' : '');
       var later = gForm.querySelector('input[name="delivery"]:checked').value === 'later';
       var d = gf.date.value;
-      check('date', later && (!d || d < todayKey || d > gf.date.max) ? 'Choose a date within the next year.' : '');
+      check('date', later && (!d || d < todayKey || d > gf.date.max) ? 'Vui lòng chọn ngày nhận trong vòng một năm tới.' : '');
       if (first) { first.focus(); return; }
       // Demo only: create a payment session with your provider (e.g. Stripe Checkout) here.
       var code = 'BLOOM-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
       var doneBox = $('[data-gift-done]', giftWrap);
       $('[data-gift-code]', doneBox).textContent = code;
-      $('[data-gift-done-text]', doneBox).textContent = 'We\'ll email your ' + money(amount()) + ' ' + designLabel[gForm.querySelector('input[name="design"]:checked').value] +
-        ' card to ' + gf.to.value.trim() + ' (' + te + ')' + (later ? ' on ' + longDate(new Date(d + 'T12:00:00')) : ' right away') + ', and a receipt to you.';
+      $('[data-gift-done-text]', doneBox).textContent = 'Thẻ quà tặng ' + designLabel[gForm.querySelector('input[name="design"]:checked').value] +
+        ' trị giá ' + money(amount()) + ' sẽ được gửi đến ' + gf.to.value.trim() + ' (' + te + ')' + (later ? ' vào ' + longDate(new Date(d + 'T12:00:00')) : ' ngay bây giờ') + ', đồng thời biên nhận sẽ được gửi cho bạn.';
       $('[data-gift-ref]', doneBox).textContent = makeRef();
       doneBox.hidden = false;
       doneBox.focus();
@@ -1400,10 +1310,10 @@
       e.preventDefault();
       var f = contact.elements, first = null;
       var check = function (name, msg) { cErr(name, msg); if (msg && !first) first = f[name]; };
-      check('name', f.name.value.trim().length < 2 ? 'Please enter your name.' : '');
+      check('name', f.name.value.trim().length < 2 ? 'Vui lòng nhập tên của bạn.' : '');
       var email = f.email.value.trim();
-      check('email', !email ? 'Please enter your email.' : !EMAIL.test(email) ? 'Enter an email like name@example.com.' : '');
-      check('message', f.message.value.trim().length < 20 ? 'Please write at least 20 characters.' : '');
+      check('email', !email ? 'Vui lòng nhập email.' : !EMAIL.test(email) ? 'Vui lòng nhập email hợp lệ, ví dụ ten@vidu.com.' : '');
+      check('message', f.message.value.trim().length < 20 ? 'Vui lòng viết nội dung gồm ít nhất 20 ký tự.' : '');
       if (first) { first.focus(); return; }
       // Send new FormData(contact) to your endpoint here.
       contact.reset();
@@ -1418,7 +1328,7 @@
     nf.addEventListener('submit', function (e) {
       e.preventDefault();
       var input = nf.elements.email, err = $('[data-error="email"]', nf), v = input.value.trim();
-      var msg = !v ? 'Please enter your email.' : !EMAIL.test(v) ? 'Enter an email like name@example.com.' : '';
+      var msg = !v ? 'Vui lòng nhập email.' : !EMAIL.test(v) ? 'Vui lòng nhập email hợp lệ, ví dụ ten@vidu.com.' : '';
       err.textContent = msg;
       if (msg) { input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
       input.removeAttribute('aria-invalid');
@@ -1443,8 +1353,8 @@
   var btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'back-to-top';
-  btn.setAttribute('aria-label', 'Back to top');
-  btn.title = 'Back to top';
+  btn.setAttribute('aria-label', 'Về đầu trang');
+  btn.title = 'Về đầu trang';
   btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
   document.body.appendChild(btn);
 
@@ -1474,7 +1384,7 @@
 
   // In-page "Back to top" links (e.g. in a footer): hide the button while one is on screen.
   var inlineLinks = Array.prototype.filter.call(document.querySelectorAll('a'), function (a) {
-    return /back to top/i.test(a.textContent);
+    return /back to top|về đầu trang/i.test(a.textContent);
   });
   function inlineLinkInView() {
     return inlineLinks.some(function (a) {
