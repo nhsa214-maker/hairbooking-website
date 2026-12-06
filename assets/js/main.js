@@ -1,41 +1,20 @@
-/* Bloom Hair & Spa — all template JavaScript. Vanilla, no dependencies.
- *
- *  1. Data            services, team, hours and looks (edit here)
- *  2. Helpers         DOM, storage, dates and the booking time-slot logic
- *  3. Header          sticky shadow and accessible mobile menu
- *  4. Reveal          fade content in as it scrolls into view
- *  5. Hours          "Open now" badges and today's row in hours tables
- *  6. Before/after    comparison slider
- *  7. Services        category filter
- *  8. Team            specialty filter
- *  9. Gallery         filter, saved looks and lightbox
- * 10. Booking         five-step booking wizard
- * 11. Gift cards      amount, design, live preview and demo purchase
- * 12. Forms           contact and newsletter forms
- * 13. Back to top
- */
+
 (function () {
   'use strict';
-
-  /* After Back or a reload the browser may put values it remembers into fields, selects and checkboxes once this
-     script has run, without telling it. afterRestore(fix) runs `fix` when the page was loaded afresh (not when the
-     browser brings it back whole from its back/forward cache). */
   function afterRestore(fix) {
     window.addEventListener('pageshow', function (e) { if (!e.persisted) fix(); });
   }
 
-  /* ------------------------------------------------------------------
-   * 1. Data — generated from one source shared with the Next.js version.
-   * ------------------------------------------------------------------ */
-  var BLOOM = {
+
+  var FLORA = {
     "salon": {
-      "name": "Bloom Hair & Spa",
-      "short": "Bloom",
+      "name": "Flora Hair",
+      "short": "Flora",
       "street": "123 Võ Văn Ngân",
       "city": "Thủ Đức, TP. Hồ Chí Minh",
       "phone": "0909 123 456",
       "phoneHref": "+84909123456",
-      "email": "hello@bloomhairspa.example",
+      "email": "hello@florahair.example",
       "currency": "VND",
       "locale": "vi-VN"
     },
@@ -95,16 +74,16 @@
         "blurb": "Balayage vẽ tay, phủ bóng và nhuộm phủ bạc với sản phẩm ít amoniac."
       },
       {
-        "id": "nails",
-        "label": "Móng",
-        "blurb": "Chăm sóc móng thư thái với sơn thuần chay, không chứa 10 thành phần gây hại."
+        "id": "shampoo",
+        "label": "Gội đầu",
+        "blurb": "Gội đầu chuyên sâu với sản phẩm tự nhiên, giúp da đầu khỏe mạnh và tóc mềm mượt."
       }
     ],
     "services": [
       {
         "id": "signature-cut",
         "cat": "hair",
-        "name": "Cắt tóc đặc trưng & tạo kiểu",
+        "name": "Cắt tóc đặc trưng, tạo kiểu",
         "mins": 60,
         "price": 450000,
         "desc": "Tư vấn, gội đầu, cắt tỉ mỉ và sấy tạo kiểu bền đẹp.",
@@ -113,7 +92,7 @@
       {
         "id": "restyle",
         "cat": "hair",
-        "name": "Tư vấn đổi kiểu & cắt tóc",
+        "name": "Tư vấn đổi kiểu, cắt tóc",
         "mins": 75,
         "price": 600000,
         "desc": "Dành cho thay đổi lớn: tư vấn kỹ hơn, tạo kiểu tóc mới và hướng dẫn tự tạo kiểu."
@@ -184,37 +163,37 @@
         "desc": "Làm mới màu tóc phai và tăng độ bóng mượt giữa các lần hẹn."
       },
       {
-        "id": "gel-manicure",
-        "cat": "nails",
-        "name": "Sơn gel móng tay",
-        "mins": 50,
-        "price": 500000,
-        "desc": "Tạo dáng móng, làm gọn viền móng và sơn gel bền màu đến hai tuần.",
+        "id": "herbal-head-spa",
+        "cat": "shampoo",
+        "name": "Gội đầu dưỡng sinh thảo dược",
+        "mins": 60,
+        "price": 350000,
+        "desc": "Gội nước nấu thảo mộc thiên nhiên kết hợp bấm huyệt đầu, cổ vai gáy thư giãn sâu.",
         "signature": true
       },
       {
-        "id": "classic-manicure",
-        "cat": "nails",
-        "name": "Chăm sóc móng tay cơ bản",
-        "mins": 40,
-        "price": 350000,
-        "desc": "Tạo dáng, đánh bóng móng và sơn màu tùy chọn."
+        "id": "scalp-detox-wash",
+        "cat": "shampoo",
+        "name": "Gội tẩy tế bào chết, thanh lọc da đầu",
+        "mins": 50,
+        "price": 300000,
+        "desc": "Làm sạch sâu nang tóc, giảm gàu ngứa và cân bằng dầu nhờn cho da đầu thông thoáng."
       },
       {
-        "id": "spa-pedicure",
-        "cat": "nails",
-        "name": "Chăm sóc móng chân thư giãn",
-        "mins": 55,
-        "price": 650000,
-        "desc": "Ngâm chân nước ấm, tẩy tế bào chết, xử lý chai sần và sơn móng."
+        "id": "luxury-royal-head-spa",
+        "cat": "shampoo",
+        "name": "Gội đầu dưỡng sinh Hoàng Gia, trị liệu chuyên sâu",
+        "mins": 90,
+        "price": 950000,
+        "desc": "Liệu trình VIP gồm xông hơi thảo mộc, gội tinh chất cao cấp, hấp phục hồi Keratin và massage đá nóng đầu, cổ vai gáy."
       },
       {
-        "id": "nail-art",
-        "cat": "nails",
-        "name": "Vẽ móng (dịch vụ thêm)",
+        "id": "hair-mask-addon",
+        "cat": "shampoo",
+        "name": "Ủ hấp phục hồi tóc (dịch vụ thêm)",
         "mins": 15,
-        "price": 150000,
-        "desc": "Họa tiết đường nét, chấm bi hoặc điểm nhấn ánh kim trên tối đa bốn móng."
+        "price": 120000,
+        "desc": "Ủ dưỡng chất chuyên sâu giúp tóc mềm mượt và giảm khô xơ ngay sau khi gội."
       }
     ],
     "levels": [
@@ -226,7 +205,7 @@
       },
       {
         "id": "senior",
-        "label": "Cao cấp",
+        "label": "Nhà tạo mẫu cao cấp",
         "multiplier": 1.2,
         "blurb": "Từ năm năm kinh nghiệm, được đào tạo chuyên sâu về nhuộm hoặc cắt."
       },
@@ -239,8 +218,8 @@
     ],
     "team": [
       {
-        "id": "ines",
-        "name": "Inès Moreau",
+        "id": "manh",
+        "name": "Minh Anh",
         "role": "Giám đốc sáng tạo",
         "level": "director",
         "cats": [
@@ -254,7 +233,7 @@
           5,
           6
         ],
-        "bio": "Sáng lập Bloom năm 2016 sau một thập kỷ làm việc tại các salon ở Paris. Nổi tiếng với kiểu tóc bob mềm mại và màu nhuộm tự nhiên như vốn có.",
+        "bio": "Chuyên gia tạo mẫu với hơn một thập kỷ kinh nghiệm quốc tế tại kinh đô thời trang Paris. Nổi tiếng với khả năng thiết kế dáng tóc bob tôn trọn đường nét khuôn mặt cùng kỹ thuật nhuộm chuyển sắc tự nhiên đầy tinh tế.",
         "specialties": [
           "Tóc bob tỉ mỉ",
           "Màu nhuộm tự nhiên",
@@ -262,8 +241,8 @@
         ]
       },
       {
-        "id": "theo",
-        "name": "Theo Park",
+        "id": "hnam",
+        "name": "Hoàng Nam",
         "role": "Nhà tạo mẫu cao cấp",
         "level": "senior",
         "cats": [
@@ -277,7 +256,7 @@
           5,
           6
         ],
-        "bio": "Theo yêu thích những kiểu tóc giàu kết cấu: tóc shag, mái rèm và kiểu cắt khô tự nhiên mà không cần tạo kiểu nhiều.",
+        "bio": "Hoàng Nam yêu thích những kiểu tóc giàu kết cấu: tóc shag, mái rèm và kiểu cắt khô tự nhiên mà không cần tạo kiểu nhiều.",
         "specialties": [
           "Tóc shag & tóc layer",
           "Cắt tóc xoăn",
@@ -285,8 +264,8 @@
         ]
       },
       {
-        "id": "amara",
-        "name": "Amara Okoye",
+        "id": "klinh",
+        "name": "Khánh Linh",
         "role": "Chuyên viên nhuộm tóc",
         "level": "senior",
         "cats": [
@@ -300,7 +279,7 @@
           5,
           6
         ],
-        "bio": "Amara say mê balayage và tự tay thực hiện từng mái tóc. Cô cũng phụ trách các liệu trình chỉnh sửa màu nhuộm.",
+        "bio": "Khánh Linh say mê balayage và tự tay thực hiện từng mái tóc. Cô cũng phụ trách các liệu trình chỉnh sửa màu nhuộm.",
         "specialties": [
           "Balayage",
           "Chỉnh sửa màu nhuộm",
@@ -308,8 +287,8 @@
         ]
       },
       {
-        "id": "lucia",
-        "name": "Lucia Ferrante",
+        "id": "tkiet",
+        "name": "Tuấn Kiệt",
         "role": "Nhà tạo mẫu",
         "level": "stylist",
         "cats": [
@@ -321,7 +300,7 @@
           5,
           6
         ],
-        "bio": "Lucia trưởng thành từ chương trình đào tạo của salon và có sở trường sấy tóc dài bóng mượt, tạo kiểu dự tiệc.",
+        "bio": "Tuấn Kiệt trưởng thành từ chương trình đào tạo của salon và có sở trường sấy tóc dài bóng mượt, tạo kiểu dự tiệc.",
         "specialties": [
           "Sấy tạo kiểu",
           "Tạo kiểu dự tiệc",
@@ -329,12 +308,12 @@
         ]
       },
       {
-        "id": "hana",
-        "name": "Hana Kim",
-        "role": "Chuyên viên làm móng",
-        "level": "senior",
+        "id": "ttruc",
+        "name": "Thanh Trúc",
+        "role": "Chuyên viên gội đầu",
+        "level": "stylist",
         "cats": [
-          "nails"
+          "shampoo"
         ],
         "days": [
           0,
@@ -344,20 +323,20 @@
           5,
           6
         ],
-        "bio": "Các mẫu vẽ móng tối giản của Hana luôn được khách đặt lịch trước. Bạn sẽ có phần viền móng chỉn chu và đường nét tinh tế.",
+        "bio": "Liệu trình gội đầu dưỡng sinh của Thanh Trúc luôn được khách đặt lịch trước. Bạn sẽ được thư giãn sâu với kỹ thuật bấm huyệt chuẩn xác và mái tóc mềm mượt hương thảo mộc.",
         "specialties": [
-          "Sơn gel móng tay",
-          "Vẽ móng tối giản",
-          "Chăm sóc móng chân thư giãn"
+          "Gội đầu dưỡng sinh thảo dược",
+          "Thanh lọc da đầu chuyên sâu",
+          "Ủ hấp phục hồi tóc"
         ]
       }
     ],
     "looks": [
       {
-        "id": "honey-balayage",
+        "id": "Balayage",
         "cat": "colour",
         "title": "Balayage màu mật ong",
-        "by": "amara",
+        "by": "klinh",
         "palette": [
           "#3b2418",
           "#c98a4b",
@@ -369,7 +348,7 @@
         "id": "copper-gloss",
         "cat": "colour",
         "title": "Tóc ánh đồng bóng mượt",
-        "by": "amara",
+        "by": "klinh",
         "palette": [
           "#5a2414",
           "#b8562a",
@@ -381,7 +360,7 @@
         "id": "ash-blonde",
         "cat": "colour",
         "title": "Vàng tro nhẹ nhàng",
-        "by": "ines",
+        "by": "manh",
         "palette": [
           "#6d6152",
           "#cbbba0",
@@ -391,9 +370,9 @@
       },
       {
         "id": "french-bob",
-        "cat": "cuts",
+        "cat": "hair",
         "title": "Tóc bob Pháp mái bằng",
-        "by": "ines",
+        "by": "hnam",
         "palette": [
           "#1c1411",
           "#3b2a24",
@@ -403,9 +382,9 @@
       },
       {
         "id": "curly-shag",
-        "cat": "cuts",
+        "cat": "hair",
         "title": "Tóc shag xoăn",
-        "by": "theo",
+        "by": "hnam",
         "palette": [
           "#1e1410",
           "#3d2a20",
@@ -415,9 +394,9 @@
       },
       {
         "id": "textured-crop",
-        "cat": "cuts",
+        "cat": "hair",
         "title": "Tóc ngắn tạo kết cấu",
-        "by": "theo",
+        "by": "manh",
         "palette": [
           "#141012",
           "#2c2222",
@@ -427,9 +406,9 @@
       },
       {
         "id": "garden-updo",
-        "cat": "bridal",
+        "cat": "hair",
         "title": "Tóc búi dự tiệc ngoài vườn",
-        "by": "lucia",
+        "by": "tkiet",
         "palette": [
           "#4a2c1c",
           "#8a5a3c",
@@ -439,9 +418,9 @@
       },
       {
         "id": "bridal-waves",
-        "cat": "bridal",
+        "cat": "hair",
         "title": "Tóc sóng Hollywood dự tiệc",
-        "by": "lucia",
+        "by": "tkiet",
         "palette": [
           "#5a3a22",
           "#a87444",
@@ -450,28 +429,28 @@
         "kind": "wave"
       },
       {
-        "id": "milky-nude",
-        "cat": "nails",
-        "title": "Sơn gel màu nude sữa",
-        "by": "hana",
+        "id": "herbal-head-spa-look",
+        "cat": "shampoo",
+        "title": "Gội đầu dưỡng sinh thảo mộc thư giãn",
+        "by": "ttruc",
         "palette": [
           "#f3ddd5",
           "#e8c4b8",
           "#fff4ef"
         ],
-        "kind": "nails"
+        "kind": "wave"
       },
       {
-        "id": "chrome-tips",
-        "cat": "nails",
-        "title": "Đầu móng kiểu Pháp ánh kim",
-        "by": "hana",
+        "id": "silky-scalp-detox",
+        "cat": "shampoo",
+        "title": "Thanh lọc da đầu, ủ tóc suôn mượt",
+        "by": "ttruc",
         "palette": [
           "#f4e9e4",
           "#b9a7c4",
           "#ffffff"
         ],
-        "kind": "nails"
+        "kind": "wave"
       }
     ],
     "lookCategories": [
@@ -480,16 +459,12 @@
         "label": "Nhuộm"
       },
       {
-        "id": "cuts",
+        "id": "hair",
         "label": "Kiểu cắt"
       },
       {
-        "id": "bridal",
-        "label": "Tạo kiểu dự tiệc"
-      },
-      {
-        "id": "nails",
-        "label": "Nail"
+        "id": "shampoo",
+        "label": "Gội đầu"
       }
     ],
     "giftAmounts": [
@@ -505,8 +480,8 @@
         "label": "Cánh hoa"
       },
       {
-        "id": "sage",
-        "label": "Xanh xô thơm"
+        "id": "sea",
+        "label": "Xanh đại dương"
       },
       {
         "id": "noir",
@@ -515,27 +490,24 @@
     ]
   };
 
-  /* ------------------------------------------------------------------
-   * 2. Helpers
-   * ------------------------------------------------------------------ */
+  // Khai báo các hàm tiện ích dùng chung: truy xuất DOM, đọc tham số URL, kiểm tra hiệu ứng và định dạng email
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var params = new URLSearchParams(window.location.search);
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  // A short reference for confirmations, like BL-7K2Q (no 0/O or 1/I to misread over the phone).
+  // Tạo mã xác nhận đặt lịch ngẫu nhiên gồm tiền tố và 4 ký tự (bỏ 0, O, 1, I để tránh đọc nhầm)
   function makeRef() {
     var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
     for (var i = 0; i < 4; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
-    return 'BL-' + out;
+    return 'FL-' + out;
   }
 
-  // localStorage, or an in-memory stand-in when the browser blocks it (a sandboxed iframe, strict
-  // privacy settings): saved state then lasts for this page view instead of the feature doing nothing.
+  // Tạo bộ lưu trữ an toàn: ưu tiên dùng localStorage, nếu bị trình duyệt chặn thì chuyển sang lưu tạm trên RAM
   var safeStorage = (function () {
     var local = null;
-    try { local = window.localStorage; local.getItem('_'); } catch (e) { local = null; /* blocked */ }
-    // A save that fails (storage full) stays in memory, and memory is read first, so the change isn't lost.
+    try { local = window.localStorage; local.getItem('_'); } catch (e) { local = null;}
+    // Tạo vùng nhớ tạm trên RAM để dự phòng khi bộ nhớ trình duyệt đầy hoặc bị chặn (ưu tiên đọc từ RAM trước)
     var memory = Object.create(null);
     return {
       getItem: function (key) {
@@ -554,7 +526,7 @@
       }
     };
   })();
-
+  
   var store = {
     get: function (key) {
       try { return JSON.parse(safeStorage.getItem(key)); } catch (e) { return null; }
@@ -567,23 +539,23 @@
     }
   };
 
-  // Ids from the URL must be the data's own keys, so ?service=constructor or ?stylist=__proto__ match nothing.
+  // Kiểm tra key có thực sự thuộc về đối tượng không (tránh nhận nhầm thuộc tính mặc định từ tham số URL)
   var hasOwn = function (obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); };
-  // Text from the data goes into HTML strings escaped.
+  // Mã hóa ký tự đặc biệt sang thực thể HTML để chống lỗi chèn mã độc (XSS) khi render giao diện
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var serviceById = {}; BLOOM.services.forEach(function (s) { serviceById[s.id] = s; });
-  var memberById = {}; BLOOM.team.forEach(function (t) { memberById[t.id] = t; });
-  var levelById = {}; BLOOM.levels.forEach(function (l) { levelById[l.id] = l; });
+  var serviceById = {}; FLORA.services.forEach(function (s) { serviceById[s.id] = s; });
+  var memberById = {}; FLORA.team.forEach(function (t) { memberById[t.id] = t; });
+  var levelById = {}; FLORA.levels.forEach(function (l) { levelById[l.id] = l; });
 
-  // Giá theo tiền tệ và ngôn ngữ của salon (BLOOM.salon).
+  // Giá theo tiền tệ và ngôn ngữ của salon (FLORA.salon).
   function money(n) {
     var whole = Math.round(n * 100) % 100 === 0;
-    return new Intl.NumberFormat(BLOOM.salon.locale, { style: 'currency', currency: BLOOM.salon.currency, minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(n);
+    return new Intl.NumberFormat(FLORA.salon.locale, { style: 'currency', currency: FLORA.salon.currency, minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(n);
   }
   // Hiển thị dấu gạch ngang theo định dạng tiền tệ của salon khi chưa có số tiền.
   function noAmount() {
     var dashed = false;
-    return new Intl.NumberFormat(BLOOM.salon.locale, { style: 'currency', currency: BLOOM.salon.currency, maximumFractionDigits: 0 }).formatToParts(0).map(function (p) {
+    return new Intl.NumberFormat(FLORA.salon.locale, { style: 'currency', currency: FLORA.salon.currency, maximumFractionDigits: 0 }).formatToParts(0).map(function (p) {
       if (p.type !== 'integer' && p.type !== 'group' && p.type !== 'decimal' && p.type !== 'fraction') return p.value;
       if (dashed) return '';
       dashed = true;
@@ -602,15 +574,13 @@
   var MONTH = ['tháng 1', 'tháng 2', 'tháng 3', 'tháng 4', 'tháng 5', 'tháng 6', 'tháng 7', 'tháng 8', 'tháng 9', 'tháng 10', 'tháng 11', 'tháng 12'];
   function longDate(d) { return DAY[d.getDay()] + ', ngày ' + d.getDate() + ' ' + MONTH[d.getMonth()]; }
 
-  // Price of a service with a team member of a given level (hair and color scale by level).
+  // Tính giá dịch vụ theo cấp bậc nhân viên (chỉ nhân hệ số với dịch vụ cắt và nhuộm, các dịch vụ khác đồng giá)
   function priceFor(service, levelId) {
     var mult = (service.cat === 'hair' || service.cat === 'colour') ? levelById[levelId || 'stylist'].multiplier : 1;
     return Math.round(service.price * mult);
   }
 
-  // Deterministic "already booked" blocks so the schedule looks realistic. Replace with your
-  // booking system's availability. FNV-1a hash of member + date + 30-minute block, with a
-  // final mix so neighboring blocks don't fall into a repeating pattern.
+  // Bộ hàm xử lý lịch làm việc: giả lập khung giờ bận của thợ, kiểm tra giờ trống và lấy giờ mở cửa
   function hash(str) {
     var h = 2166136261;
     for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
@@ -626,28 +596,24 @@
     }
     return true;
   }
-  function hoursFor(date) { return BLOOM.hours[date.getDay()]; }
+  function hoursFor(date) { return FLORA.hours[date.getDay()]; }
 
-  // Team members who can do every chosen treatment.
+  // Lọc danh sách nhân viên có đủ chuyên môn để thực hiện tất cả dịch vụ khách đã chọn
   function eligibleMembers(serviceIds) {
     var cats = {};
     serviceIds.forEach(function (id) { cats[serviceById[id].cat] = true; });
-    return BLOOM.team.filter(function (t) {
+    return FLORA.team.filter(function (t) {
       return Object.keys(cats).every(function (c) { return t.cats.indexOf(c) !== -1; });
     });
   }
 
-  /**
-   * A back-to-back team booking starting at `start`: treatments in menu order, each with the
-   * first team member (in BLOOM.team order) who does that category, works that day and is free
-   * for the whole treatment. Returns the member ids per treatment, or null if any can't be covered.
-   */
+  // Tự động sắp xếp lịch nối tiếp cho từng dịch vụ theo đúng thứ tự menu và chọn thợ rảnh phù hợp nhất (trả về null nếu thiếu thợ)
   function teamPlan(date, key, serviceIds, start) {
-    var ordered = BLOOM.services.filter(function (s) { return serviceIds.indexOf(s.id) !== -1; });
+    var ordered = FLORA.services.filter(function (s) { return serviceIds.indexOf(s.id) !== -1; });
     var cursor = start, plan = [];
     for (var i = 0; i < ordered.length; i++) {
       var s = ordered[i];
-      var who = BLOOM.team.filter(function (m) {
+      var who = FLORA.team.filter(function (m) {
         return m.cats.indexOf(s.cat) !== -1 && m.days.indexOf(date.getDay()) !== -1 && memberFree(m, key, cursor, s.mins);
       })[0];
       if (!who) return null;
@@ -657,11 +623,9 @@
     return plan;
   }
 
-  /**
-   * Bookable start times for a date. `stylist` is a member id or 'any'.
-   * Returns [{ start, member }] where member is who would do it; for a mixed team member is
-   * null and `team` lists who does each treatment (see teamPlan).
-   */
+  // Tìm tất cả khung giờ còn trống có thể đặt lịch trong
+  // ngày (cách nhau mỗi 15 phút) dựa theo dịch vụ và 
+  // nhân viên đã chọn
   function slotsFor(date, serviceIds, stylist, now) {
     var h = hoursFor(date);
     if (!h.open || !serviceIds.length) return [];
@@ -677,7 +641,8 @@
     var out = [];
     for (var t = earliest; t + mins <= close; t += 15) {
       if (team) {
-        // Treatments span specialists: book a small team back to back, checking each person's schedule.
+        // Trường hợp đặt nhiều dịch vụ khác nhóm: 
+        // tự động ghép lịch nối tiếp cho từng chuyên viên
         var plan = teamPlan(date, key, serviceIds, t);
         if (plan) out.push({ start: t, member: null, team: plan });
         continue;
@@ -689,9 +654,8 @@
     return out;
   }
 
-  /* ------------------------------------------------------------------
-   * 3. Header
-   * ------------------------------------------------------------------ */
+  // Xử lý hiệu ứng đổi nền thanh điều hướng khi 
+  // cuộn trang và đóng/mở menu trên giao diện di động
   var header = $('#site-header');
   function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -713,10 +677,9 @@
   $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
 
-  /* ------------------------------------------------------------------
-   * 4. Reveal — everything at or above the fold edge is revealed on scroll,
-   *    so fast jumps (End key, anchors) never leave content hidden.
-   * ------------------------------------------------------------------ */
+  // Hiệu ứng hiển thị mượt các phần tử khi cuộn tới 
+  // (hỗ trợ xuất hiện tuần tự và tự mở toàn bộ 
+  // nếu cuộn nhảy trang nhanh)
   var pending = $$('.reveal');
   function show(el) { el.classList.add('is-visible'); }
   if (reduceMotion || !('IntersectionObserver' in window)) {
@@ -740,18 +703,19 @@
     }, { passive: true });
   }
 
-  /* ------------------------------------------------------------------
-   * 5. Hours
-   * ------------------------------------------------------------------ */
+  
+  // Kiểm tra trạng thái mở/đóng cửa theo thời gian thực,
+  // đánh dấu ngày hiện tại trên bảng giờ và tự động cập 
+  // nhật mỗi phút
   function openStatus(now) {
-    var today = BLOOM.hours[now.getDay()];
+    var today = FLORA.hours[now.getDay()];
     var mins = now.getHours() * 60 + now.getMinutes();
     if (today.open && mins >= toMin(today.open) && mins < toMin(today.close)) {
       return { open: true, text: 'Đang mở cửa · đến ' + hhmm(toMin(today.close)) };
     }
     for (var i = 0; i < 8; i++) {
       var d = new Date(now); d.setDate(now.getDate() + i);
-      var h = BLOOM.hours[d.getDay()];
+      var h = FLORA.hours[d.getDay()];
       if (!h.open || (i === 0 && mins >= toMin(h.open))) continue;
       var when = i === 0 ? 'hôm nay' : i === 1 ? 'ngày mai' : DAY[d.getDay()];
       return { open: false, text: 'Đã đóng cửa · mở cửa ' + when + ' lúc ' + hhmm(toMin(h.open)) };
@@ -774,10 +738,9 @@
   paintOpen();
   window.setInterval(paintOpen, 60000);
 
-  /* ------------------------------------------------------------------
-   * 6. Before/after slider (a native range input underneath, so it works
-   *    with keyboard, touch and screen readers).
-   * ------------------------------------------------------------------ */
+  // Kiểm tra trạng thái mở/đóng cửa theo thời gian thực,
+  // đánh dấu ngày hiện tại trên bảng giờ và tự động cập 
+  // nhật mỗi phút
   $$('[data-ba]').forEach(function (ba) {
     var range = $('[data-ba-range]', ba);
     function update() {
@@ -789,15 +752,16 @@
     afterRestore(function () { range.value = range.defaultValue; update(); });
   });
 
-  /* ------------------------------------------------------------------
-   * 7. Services filter (?category=hair preselects)
-   * ------------------------------------------------------------------ */
+  // Lọc dịch vụ theo danh mục (hỗ trợ chọn sẵn từ URL), 
+  // đồng bộ giá tiền từ dữ liệu JS và cập nhật 
+  // số lượng hiển thị
+  var services = $('[data-services]');
   var services = $('[data-services]');
   if (services) {
     var chips = $$('[data-filter]', services);
     chips.forEach(function (chip) {
       var cat = chip.getAttribute('data-filter');
-      chip.hidden = cat !== 'all' && !BLOOM.categories.some(function (c) { return c.id === cat; });
+      chip.hidden = cat !== 'all' && !FLORA.categories.some(function (c) { return c.id === cat; });
     });
     $$('a[href*="service="]', services).forEach(function (link) {
       var match = /[?&]service=([^&]+)/.exec(link.href);
@@ -813,22 +777,22 @@
       var count = 0;
       $$('[data-service-group]', services).forEach(function (g) {
         var group = g.getAttribute('data-service-group');
-        var supported = BLOOM.categories.some(function (c) { return c.id === group; });
+        var supported = FLORA.categories.some(function (c) { return c.id === group; });
         var match = supported && (cat === 'all' || group === cat);
         g.hidden = !match;
         if (match) { count += $$('li', g).length; show(g); }
       });
-      var label = cat === 'all' ? '' : ' · ' + BLOOM.categories.filter(function (c) { return c.id === cat; })[0].label;
+      var label = cat === 'all' ? '' : ' · ' + FLORA.categories.filter(function (c) { return c.id === cat; })[0].label;
       $('[data-services-count]', services).textContent = count + ' dịch vụ' + label;
     };
     chips.forEach(function (c) { c.addEventListener('click', function () { setServiceFilter(c.getAttribute('data-filter')); }); });
     var wanted = params.get('category');
-    setServiceFilter(wanted && BLOOM.categories.some(function (c) { return c.id === wanted; }) ? wanted : 'all');
+    setServiceFilter(wanted && FLORA.categories.some(function (c) { return c.id === wanted; }) ? wanted : 'all');
   }
 
-  /* ------------------------------------------------------------------
-   * 8. Team filter
-   * ------------------------------------------------------------------ */
+  // Lọc danh sách nhân viên theo nhóm chuyên môn, 
+  // cập nhật trạng thái nút bấm và đếm số chuyên viên 
+  // hiển thị
   var teamWrap = $('[data-team]');
   if (teamWrap) {
     var teamChips = $$('[data-team-filter]', teamWrap);
@@ -850,8 +814,8 @@
   /* ------------------------------------------------------------------
    * 9. Gallery — filter, saved looks (validated from localStorage) and lightbox
    * ------------------------------------------------------------------ */
-  var SAVED_KEY = 'bloom-saved-looks';
-  var lookIds = BLOOM.looks.map(function (l) { return l.id; });
+  var SAVED_KEY = 'flora-saved-looks';
+  var lookIds = FLORA.looks.map(function (l) { return l.id; });
   function readSaved() {
     var raw = store.get(SAVED_KEY);
     var list = Array.isArray(raw) ? raw : [];
@@ -913,14 +877,14 @@
     var showLook = function (i) {
       var list = visibleItems();
       current = (i + list.length) % list.length;
-      var look = BLOOM.looks[+$('[data-look-open]', list[current]).getAttribute('data-look-open')];
+      var look = FLORA.looks[+$('[data-look-open]', list[current]).getAttribute('data-look-open')];
       var member = memberById[look.by];
       var img = $('[data-lightbox-img]', dialog);
       img.src = 'assets/img/looks/' + look.id + '.svg';
       img.alt = look.title + ' — thực hiện bởi ' + member.name;
       $('[data-lightbox-title]', dialog).textContent = look.title;
       $('[data-lightbox-by]', dialog).textContent = 'Thực hiện bởi ' + member.name;
-      $('[data-lightbox-cat]', dialog).textContent = BLOOM.lookCategories.filter(function (c) { return c.id === look.cat; })[0].label;
+      $('[data-lightbox-cat]', dialog).textContent = FLORA.lookCategories.filter(function (c) { return c.id === look.cat; })[0].label;
       $('[data-lightbox-index]', dialog).textContent = current + 1;
       $('[data-lightbox-total]', dialog).textContent = list.length;
       var book = $('[data-lightbox-book]', dialog);
@@ -1211,7 +1175,7 @@
     var gForm = $('#gift-form', giftWrap);
     var preview = $('[data-gift-preview]', giftWrap);
     var gf = gForm.elements;
-    var designLabel = {}; BLOOM.giftDesigns.forEach(function (d) { designLabel[d.id] = d.label; });
+    var designLabel = {}; FLORA.giftDesigns.forEach(function (d) { designLabel[d.id] = d.label; });
     var todayKey = dateKey(new Date());
     var maxDate = new Date(); maxDate.setFullYear(maxDate.getFullYear() + 1);
     gf.date.min = todayKey; gf.date.max = dateKey(maxDate);
@@ -1219,7 +1183,7 @@
     var GIFT_MIN = 250000, GIFT_MAX = 5000000; // custom amount limits (also the custom field's min and max)
     var presetInputs = $$('input[name="amount"]', gForm).filter(function (input) { return input.value !== 'custom'; });
     presetInputs.forEach(function (input, i) {
-      var value = BLOOM.giftAmounts[i];
+      var value = FLORA.giftAmounts[i];
       input.value = value;
       var label = input.closest('label').querySelector('.amount-body');
       if (label) label.textContent = money(value);
@@ -1278,7 +1242,7 @@
       check('date', later && (!d || d < todayKey || d > gf.date.max) ? 'Vui lòng chọn ngày nhận trong vòng một năm tới.' : '');
       if (first) { first.focus(); return; }
       // Demo only: create a payment session with your provider (e.g. Stripe Checkout) here.
-      var code = 'BLOOM-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      var code = 'FLORA-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
       var doneBox = $('[data-gift-done]', giftWrap);
       $('[data-gift-code]', doneBox).textContent = code;
       $('[data-gift-done-text]', doneBox).textContent = 'Thẻ quà tặng ' + designLabel[gForm.querySelector('input[name="design"]:checked').value] +
