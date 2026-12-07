@@ -83,109 +83,109 @@
       {
         "id": "signature-cut",
         "cat": "hair",
-        "name": "Cắt tóc đặc trưng, tạo kiểu",
+        "name": "Cắt thiết kế và sấy tạo kiểu",
         "mins": 60,
-        "price": 450000,
-        "desc": "Tư vấn, gội đầu, cắt tỉ mỉ và sấy tạo kiểu bền đẹp.",
+        "price": 350000,
+        "desc": "Tư vấn dáng tóc theo khuôn mặt, gội thư giãn, cắt chuẩn phom và sấy giữ nếp bền đẹp.",
         "signature": true
       },
       {
         "id": "restyle",
         "cat": "hair",
-        "name": "Tư vấn đổi kiểu, cắt tóc",
+        "name": "Tư vấn đổi kiểu cắt tạo phom",
         "mins": 75,
-        "price": 600000,
-        "desc": "Dành cho thay đổi lớn: tư vấn kỹ hơn, tạo kiểu tóc mới và hướng dẫn tự tạo kiểu."
+        "price": 480000,
+        "desc": "Dành cho sự thay đổi lớn: tư vấn chuyên sâu, thiết kế phom tóc mới và hướng dẫn tự tạo kiểu tại nhà."
       },
       {
         "id": "blow-dry",
         "cat": "hair",
-        "name": "Sấy tạo kiểu",
+        "name": "Gội sấy tạo kiểu bồng bềnh",
         "mins": 45,
-        "price": 300000,
-        "desc": "Tóc suôn mượt, bồng bềnh hoặc gợn sóng tự nhiên, giữ nếp nhiều ngày."
+        "price": 220000,
+        "desc": "Làm sạch tóc dịu nhẹ, sấy tạo độ phồng mượt mà hoặc sóng lơi tự nhiên giữ nếp nhiều ngày."
       },
       {
         "id": "short-cut",
         "cat": "hair",
-        "name": "Cắt tóc ngắn & tông đơ",
+        "name": "Cắt tóc ngắn tỉa gọn phom",
         "mins": 30,
-        "price": 250000,
-        "desc": "Cắt ngắn, fade và chỉnh sửa gọn gàng, hoàn thiện với sản phẩm tạo kiểu."
+        "price": 200000,
+        "desc": "Cắt ngắn, fade hoặc chỉnh sửa gọn gàng đường viền tóc, hoàn thiện với sáp tạo kiểu nhẹ."
       },
       {
         "id": "event-styling",
         "cat": "hair",
-        "name": "Tạo kiểu dự tiệc",
+        "name": "Tạo kiểu và bới tóc dự tiệc",
         "mins": 90,
-        "price": 900000,
-        "desc": "Búi tóc và uốn sóng mềm mại cho tiệc cưới, sự kiện; có thể hẹn làm thử."
+        "price": 650000,
+        "desc": "Búi tóc thanh lịch hoặc uốn sóng mềm mại cho tiệc cưới, sự kiện; có hỗ trợ hẹn làm thử."
       },
       {
         "id": "balayage",
         "cat": "colour",
-        "name": "Balayage",
+        "name": "Nhuộm Balayage phủ bóng",
         "mins": 180,
-        "price": 1500000,
-        "desc": "Nhuộm balayage vẽ tay bắt sáng tự nhiên, chân tóc mọc ra vẫn hài hòa; gồm phủ bóng và sấy tạo kiểu.",
+        "price": 1400000,
+        "desc": "Nhuộm vẽ tay chuyển sắc bắt sáng tự nhiên, chân tóc mọc ra vẫn hài hòa; đã gồm phủ bóng và sấy tạo kiểu.",
         "signature": true
       },
       {
         "id": "full-colour",
         "cat": "colour",
-        "name": "Nhuộm toàn bộ",
-        "mins": 105,
-        "price": 850000,
-        "desc": "Nhuộm màu từ chân đến ngọn tóc, kèm liệu trình phục hồi liên kết tóc."
+        "name": "Nhuộm toàn bộ và phục hồi liên kết",
+        "mins": 120,
+        "price": 800000,
+        "desc": "Nhuộm đều màu từ chân đến ngọn tóc với công thức ít amoniac, kèm dưỡng chất bảo vệ sợi tóc."
       },
       {
         "id": "root-touch-up",
         "cat": "colour",
-        "name": "Nhuộm chân tóc",
+        "name": "Nhuộm dặm chân phủ bạc",
         "mins": 75,
-        "price": 550000,
-        "desc": "Dặm phần chân tóc mới mọc và phủ bạc với độ dài tối đa 2,5 cm."
+        "price": 500000,
+        "desc": "Phủ màu phần chân tóc mới mọc và tiệp màu tóc bạc tự nhiên trong phạm vi tối đa 2,5 cm."
       },
       {
         "id": "half-highlights",
         "cat": "colour",
-        "name": "Nhuộm highlight một phần",
+        "name": "Nhuộm highlight tạo điểm sáng",
         "mins": 120,
-        "price": 950000,
-        "desc": "Highlight bằng giấy bạc ở phần đỉnh và hai bên, tạo điểm sáng quanh khuôn mặt."
+        "price": 900000,
+        "desc": "Đi highlight giấy bạc ở phần đỉnh đầu và hai bên, tạo hiệu ứng sáng nhẹ ôm quanh gương mặt."
       },
       {
         "id": "gloss",
         "cat": "colour",
-        "name": "Phủ bóng & cân chỉnh sắc độ",
+        "name": "Phủ bóng và cân chỉnh sắc tóc",
         "mins": 45,
-        "price": 400000,
-        "desc": "Làm mới màu tóc phai và tăng độ bóng mượt giữa các lần hẹn."
+        "price": 380000,
+        "desc": "Làm tươi màu nhuộm đã phai, khử ánh vàng/đỏ và tăng độ bóng mượt giữa các lần nhuộm chính."
       },
       {
         "id": "herbal-head-spa",
         "cat": "shampoo",
         "name": "Gội đầu dưỡng sinh thảo dược",
         "mins": 60,
-        "price": 350000,
-        "desc": "Gội nước nấu thảo mộc thiên nhiên kết hợp bấm huyệt đầu, cổ vai gáy thư giãn sâu.",
+        "price": 250000,
+        "desc": "Gội nước nấu thảo mộc thiên nhiên kết hợp bấm huyệt đầu, cổ vai gáy giúp thư giãn sâu.",
         "signature": true
       },
       {
         "id": "scalp-detox-wash",
         "cat": "shampoo",
-        "name": "Gội tẩy tế bào chết, thanh lọc da đầu",
-        "mins": 50,
-        "price": 300000,
-        "desc": "Làm sạch sâu nang tóc, giảm gàu ngứa và cân bằng dầu nhờn cho da đầu thông thoáng."
+        "name": "Gội thanh lọc và tẩy tế bào chết da đầu",
+        "mins": 45,
+        "price": 220000,
+        "desc": "Làm sạch sâu nang tóc bằng muối biển và tinh chất bạc hà, giảm gàu ngứa và cân bằng dầu nhờn."
       },
       {
         "id": "luxury-royal-head-spa",
         "cat": "shampoo",
-        "name": "Gội đầu dưỡng sinh Hoàng Gia, trị liệu chuyên sâu",
+        "name": "Gội dưỡng sinh chuyên sâu kết hợp đá nóng",
         "mins": 90,
-        "price": 950000,
-        "desc": "Liệu trình VIP gồm xông hơi thảo mộc, gội tinh chất cao cấp, hấp phục hồi Keratin và massage đá nóng đầu, cổ vai gáy."
+        "price": 450000,
+        "desc": "Liệu trình trọn gói gồm xông hơi thảo mộc, gội tinh chất, hấp phục hồi Keratin và massage đá nóng cổ vai gáy."
       },
       {
         "id": "hair-mask-addon",
@@ -193,7 +193,7 @@
         "name": "Ủ hấp phục hồi tóc (dịch vụ thêm)",
         "mins": 15,
         "price": 120000,
-        "desc": "Ủ dưỡng chất chuyên sâu giúp tóc mềm mượt và giảm khô xơ ngay sau khi gội."
+        "desc": "Ủ dưỡng chất chuyên sâu giúp sợi tóc mềm mượt và giảm khô xơ ngay sau khi gội."
       }
     ],
     "levels": [
@@ -224,7 +224,8 @@
         "level": "director",
         "cats": [
           "hair",
-          "colour"
+          "colour",
+          "shampoo"
         ],
         "days": [
           2,
@@ -243,7 +244,7 @@
       {
         "id": "hnam",
         "name": "Hoàng Nam",
-        "role": "Nhà tạo mẫu cao cấp",
+        "role": "Nhà tạo mẫu cao cấp", 
         "level": "senior",
         "cats": [
           "hair",
@@ -258,7 +259,7 @@
         ],
         "bio": "Hoàng Nam yêu thích những kiểu tóc giàu kết cấu: tóc shag, mái rèm và kiểu cắt khô tự nhiên mà không cần tạo kiểu nhiều.",
         "specialties": [
-          "Tóc shag & tóc layer",
+          "Tóc shag và tóc layer",
           "Cắt tóc xoăn",
           "Tạo kiểu tóc nam"
         ]
@@ -292,7 +293,8 @@
         "role": "Nhà tạo mẫu",
         "level": "stylist",
         "cats": [
-          "hair"
+          "hair",
+          "shampoo"
         ],
         "days": [
           2,
@@ -313,6 +315,7 @@
         "role": "Chuyên viên gội đầu",
         "level": "stylist",
         "cats": [
+          "hair",
           "shampoo"
         ],
         "days": [
