@@ -9,17 +9,17 @@
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Playfair Display", "Bodoni Moda", "Didot", "Bodoni 72", ui-serif, Georgia, serif;
 
-  --color-shell: #faf6f2;      /* page background */
-  --color-cream: #fffdfb;      /* cards */
-  --color-blush: #f3e4dd;      /* soft panels */
-  --color-rose: #e8cfc4;       /* deeper panels */
-  --color-line: #e3d3ca;       /* borders */
-  --color-ink: #2a2127;        /* text */
-  --color-mute: #685a5f;       /* secondary text (AA on shell, cream and blush) */
-  --color-plum: #7a3e5b;       /* accent */
-  --color-plum-dark: #5e2c45;
-  --color-sage: #5a6954;       /* secondary accent */
-  --color-gold: #a5804f;       /* decorative details */
+  --color-shell: #eceee3;
+  --color-cream: #f8f9f4;
+  --color-blush: #ccd5b5;
+  --color-rose: #aab992;
+  --color-line: #c4ceb2;
+  --color-ink: #232d21;
+  --color-mute: #53614f;
+  --color-plum: #445c3f;
+  --color-plum-dark: #33462f;
+  --color-sage: #7d936c;
+  --color-gold: #9e8656;
   --color-error: #a23a3a;
 
   --spacing-18: 4.5rem;
