@@ -1175,8 +1175,32 @@
    * ------------------------------------------------------------------ */
   var giftWrap = $('[data-gift]');
   if (giftWrap) {
+    // === NƠI CHỨA 3 ẢNH THẺ QUÀ TẶNG (Đổi tên file ảnh & màu chữ tại đây) ===
+    var giftImages = {
+      petal: { img: 'assets/img/gift1.png', text: '#232d21' }, // Thẻ 1 (ảnh sáng -> chữ tối #232d21)
+      sage:  { img: 'assets/img/gift2.png', text: '#232d21' }, // Thẻ 2 (ảnh sáng -> chữ tối #232d21)
+      noir:  { img: 'assets/img/gift3.png', text: '#ffffff' }  // Thẻ 3 (ảnh tối -> chữ trắng #ffffff)
+    };
+
+    // Tự động ẩn họa tiết vẽ cũ đè trên mặt thẻ
+    var hideCardArt = document.createElement('style');
+    hideCardArt.textContent = '.gift-petal::after, .gift-sage::after, .gift-noir::after { display: none !important; }';
+    document.head.appendChild(hideCardArt);
+
     var gForm = $('#gift-form', giftWrap);
     var preview = $('[data-gift-preview]', giftWrap);
+
+    // Gắn ảnh nền cho 3 ô chọn mẫu nhỏ
+    Object.keys(giftImages).forEach(function (key) {
+      var mini = $('.gift-' + key, gForm);
+      if (mini) {
+        mini.style.backgroundImage = 'url("' + giftImages[key].img + '")';
+        mini.style.backgroundSize = 'cover';
+        mini.style.backgroundPosition = 'center';
+        mini.style.color = giftImages[key].text;
+      }
+    });
+
     var gf = gForm.elements;
     var designLabel = {}; FLORA.giftDesigns.forEach(function (d) { designLabel[d.id] = d.label; });
     var todayKey = dateKey(new Date());
@@ -1213,9 +1237,19 @@
       var a = amount();
       var design = gForm.querySelector('input[name="design"]:checked').value;
       preview.className = 'gift-card gift-card-lg gift-' + design;
+
+      // Gắn ảnh nền và màu chữ cho khung thẻ xem trước lớn
+      var selected = giftImages[design];
+      if (selected) {
+        preview.style.backgroundImage = 'url("' + selected.img + '")';
+        preview.style.backgroundSize = 'cover';
+        preview.style.backgroundPosition = 'center';
+        preview.style.color = selected.text;
+      }
+
       $('[data-preview-amount]', preview).textContent = a ? money(a) : noAmount();
       var to = gf.to.value.trim(), from = gf.from.value.trim(), msg = gf.message.value.trim();
-      $('[data-preview-to]', preview).textContent = 'Tặng ' + (to || 'người thương');
+      $('[data-preview-to]', preview).textContent = 'Gửi bạn, ' + (to || 'với tất cả yêu thương ');
       $('[data-preview-message]', preview).textContent = msg || 'Lời nhắn của bạn sẽ hiển thị tại đây.';
       $('[data-preview-from]', preview).textContent = 'Người tặng: ' + (from || 'bạn');
       $('[data-preview-desc]', giftWrap).textContent = 'Thẻ quà tặng ' + designLabel[design] + ', trị giá ' + (a ? money(a) : 'chưa có số tiền') + ', dành tặng ' + (to || 'người thương') + '.';
