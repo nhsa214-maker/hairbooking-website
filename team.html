@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Đội ngũ chuyên viên — Flora Hair</title>
-  <meta name="description" content="Gặp gỡ đội ngũ nhà tạo mẫu tóc, chuyên viên nhuộm màu và chuyên viên gội đầu dưỡng sinh tại Flora, cùng thông tin bảng giá theo cấp bậc.">
+  <title>Đội ngũ nhân viên — Flora Hair</title>
+  <meta name="description" content="Gặp gỡ đội ngũ nhân viên tạo mẫu tóc, nhuộm màu và gội đầu dưỡng sinh tận tâm tại Flora Hair.">
   <meta name="theme-color" content="#faf6f2">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Flora Hair">
-  <meta property="og:title" content="Đội ngũ chuyên viên — Flora Hair">
-  <meta property="og:description" content="Gặp gỡ đội ngũ nhà tạo mẫu tóc, chuyên viên nhuộm màu và chuyên viên gội đầu dưỡng sinh tại Flora, cùng thông tin bảng giá theo cấp bậc.">
+  <meta property="og:title" content="Đội ngũ nhân viên — Flora Hair">
+  <meta property="og:description" content="Gặp gỡ đội ngũ nhân viên tạo mẫu tóc, nhuộm màu và gội đầu dưỡng sinh tận tâm tại Flora Hair.">
   <meta property="og:image" content="assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,6 @@
           <li><a href="services.html" class="nav-link">Dịch vụ</a></li>
           <li><a href="team.html" class="nav-link" aria-current="page">Đội ngũ</a></li>
           <li><a href="gallery.html" class="nav-link">Thư viện</a></li>
-          <li><a href="gift-cards.html" class="nav-link">Thẻ quà tặng</a></li>
           <li><a href="about.html" class="nav-link">Giới thiệu</a></li>
           <li><a href="contact.html" class="nav-link">Liên hệ</a></li>
         </ul>
@@ -52,7 +51,6 @@
           <li><a href="services.html" class="mobile-link">Dịch vụ</a></li>
           <li><a href="team.html" class="mobile-link" aria-current="page">Đội ngũ</a></li>
           <li><a href="gallery.html" class="mobile-link">Thư viện</a></li>
-          <li><a href="gift-cards.html" class="mobile-link">Thẻ quà tặng</a></li>
           <li><a href="about.html" class="mobile-link">Giới thiệu</a></li>
           <li><a href="contact.html" class="mobile-link">Liên hệ</a></li>
         </ul>
@@ -63,155 +61,53 @@
   <main id="main" class="flex-1">
     <section class="page-hero">
       <div class="container-x reveal max-w-3xl text-center">
-        <p class="eyebrow">Đội ngũ chuyên viên</p>
+        <p class="eyebrow">Đội ngũ nhân viên</p>
         <h1 class="mt-4 font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.05] tracking-tight">Những nghệ nhân đứng sau từng ghế làm đẹp</h1>
-        <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mute">Năm chuyên viên cùng đào tạo và nâng cao tay nghề mỗi tháng. Hãy chọn người có phong cách bạn yêu thích, hoặc để chúng tôi sắp xếp chuyên viên phù hợp đang trống lịch.</p>
+        <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mute">Năm nhân viên cùng đồng hành, đào tạo và nâng cao tay nghề mỗi tháng để mang đến cho bạn những trải nghiệm chăm sóc tóc tinh tế và tận tâm nhất.</p>
       </div>
     </section>
 
-    <section class="container-x pb-20">
-      <div data-team>
-        <div class="sticky-filter">
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Lọc theo chuyên môn">
-            <button type="button" class="chip" data-team-filter="all" aria-pressed="true">Tất cả</button>
-            <button type="button" class="chip" data-team-filter="hair" aria-pressed="false">Tóc</button>
-            <button type="button" class="chip" data-team-filter="colour" aria-pressed="false">Nhuộm</button>
-            <button type="button" class="chip" data-team-filter="shampoo" aria-pressed="false">Gội đầu</button>
+    <section class="container-x pb-24">
+      <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Minh Anh -->
+        <article id="manh" class="team-card reveal">
+          <div class="overflow-hidden rounded-t-full bg-blush">
+            <img src="assets/img/team/manh.png" alt="Chân dung minh họa của Minh Anh" width="400" height="480" class="aspect-[5/6] w-full object-cover" loading="lazy">
           </div>
-          <p class="text-sm text-mute" aria-live="polite" data-team-count>5 chuyên viên</p>
-        </div>
+          <h2 class="mt-4 font-display text-2xl">Minh Anh</h2>
+        </article>
 
-        <div class="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Minh Anh -->
-          <article id="manh" class="team-card reveal" data-team-member data-cats="hair colour shampoo">
-            <div class="overflow-hidden rounded-t-full bg-blush">
-              <img src="assets/img/team/manh.png" alt="Chân dung minh họa của Minh Anh" width="400" height="480" class="aspect-[5/6] w-full object-cover" loading="lazy">
-            </div>
-            <div class="flex flex-1 flex-col pt-5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="font-display text-2xl">Minh Anh</h2>
-                <span class="level-badge">Giám đốc sáng tạo</span>
-              </div>
-              <p class="text-sm text-mute">Giám đốc sáng tạo · Làm việc Thứ Ba–Thứ Bảy</p>
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-mute">Chuyên gia tạo mẫu với hơn một thập kỷ kinh nghiệm quốc tế tại kinh đô thời trang Paris. Nổi tiếng với khả năng thiết kế dáng tóc bob tôn trọn đường nét khuôn mặt cùng kỹ thuật nhuộm chuyển sắc tự nhiên đầy tinh tế.</p>
-              <ul class="mt-4 flex flex-wrap gap-2" aria-label="Chuyên môn">
-                <li class="tag">Tóc bob tỉ mỉ</li>
-                <li class="tag">Màu nhuộm tự nhiên</li>
-                <li class="tag">Tạo kiểu dự tiệc</li>
-              </ul>
-              <a href="book.html?stylist=manh" class="btn-outline mt-6 self-start">Đặt lịch cùng Minh Anh</a>
-            </div>
-          </article>
+        <!-- Hoàng Nam -->
+        <article id="hnam" class="team-card reveal">
+          <div class="overflow-hidden rounded-t-full bg-blush">
+            <img src="assets/img/team/hnam.png" alt="Chân dung minh họa của Hoàng Nam" width="400" height="480" class="aspect-[5/6] w-full object-cover" loading="lazy">
+          </div>
+          <h2 class="mt-4 font-display text-2xl">Hoàng Nam</h2>
+        </article>
 
-          <!-- Hoàng Nam -->
-          <article id="hnam" class="team-card reveal" data-team-member data-cats="hair colour">
-            <div class="overflow-hidden rounded-t-full bg-blush">
-              <img src="assets/img/team/hnam.png" alt="Chân dung minh họa của Hoàng Nam" width="400" height="480" class="aspect-[5/6] w-full object-cover" loading="lazy">
-            </div>
-            <div class="flex flex-1 flex-col pt-5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="font-display text-2xl">Hoàng Nam</h2>
-                <span class="level-badge">Nhà tạo mẫu cao cấp</span>
-              </div>
-              <p class="text-sm text-mute">Nhà tạo mẫu cao cấp · Làm việc Thứ Tư–Chủ Nhật</p>
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-mute">Hoàng Nam yêu thích những kiểu tóc giàu kết cấu: tóc shag, mái rèm và kiểu cắt khô tự nhiên mà không cần tạo kiểu nhiều.</p>
-              <ul class="mt-4 flex flex-wrap gap-2" aria-label="Chuyên môn">
-                <li class="tag">Tóc shag và tóc layer</li>
-                <li class="tag">Cắt tóc xoăn</li>
-                <li class="tag">Tạo kiểu tóc nam</li>
-              </ul>
-              <a href="book.html?stylist=hnam" class="btn-outline mt-6 self-start">Đặt lịch cùng Hoàng Nam</a>
-            </div>
-          </article>
+        <!-- Khánh Linh -->
+        <article id="klinh" class="team-card reveal">
+          <div class="overflow-hidden rounded-t-full bg-blush">
+            <img src="assets/img/team/klinh.png" alt="Chân dung minh họa của Khánh Linh" width="400" height="480" class="aspect-[5/6] w-full object-cover" loading="lazy">
+          </div>
+          <h2 class="mt-4 font-display text-2xl">Khánh Linh</h2>
+        </article>
 
-          <!-- Khánh Linh -->
-          <article id="klinh" class="team-card reveal" data-team-member data-cats="colour hair">
-            <div class="overflow-hidden rounded-t-full bg-blush">
-              <img src="assets/img/team/klinh.png" alt="Chân dung minh họa của Khánh Linh" width="400" height="480" class="aspect-[5/6] w-full object-cover" loading="lazy">
-            </div>
-            <div class="flex flex-1 flex-col pt-5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="font-display text-2xl">Khánh Linh</h2>
-                <span class="level-badge">Nhà tạo mẫu cao cấp</span>
-              </div>
-              <p class="text-sm text-mute">Chuyên viên nhuộm tóc · Làm việc Thứ Ba, Thứ Năm–Chủ Nhật</p>
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-mute">Khánh Linh say mê balayage và tự tay thực hiện từng mái tóc. Cô cũng phụ trách các liệu trình chỉnh sửa màu nhuộm.</p>
-              <ul class="mt-4 flex flex-wrap gap-2" aria-label="Chuyên môn">
-                <li class="tag">Balayage</li>
-                <li class="tag">Chỉnh sửa màu nhuộm</li>
-                <li class="tag">Nhuộm phủ bạc tự nhiên</li>
-              </ul>
-              <a href="book.html?stylist=klinh" class="btn-outline mt-6 self-start">Đặt lịch cùng Khánh Linh</a>
-            </div>
-          </article>
+        <!-- Tuấn Kiệt -->
+        <article id="tkiet" class="team-card reveal">
+          <div class="overflow-hidden rounded-t-full bg-blush">
+            <img src="assets/img/team/tkiet.png" alt="Chân dung minh họa của Tuấn Kiệt" width="400" height="480" class="aspect-[5/6] w-full object-cover" loading="lazy">
+          </div>
+          <h2 class="mt-4 font-display text-2xl">Tuấn Kiệt</h2>
+        </article>
 
-          <!-- Tuấn Kiệt -->
-          <article id="tkiet" class="team-card reveal" data-team-member data-cats="hair shampoo">
-            <div class="overflow-hidden rounded-t-full bg-blush">
-              <img src="assets/img/team/tkiet.png" alt="Chân dung minh họa của Tuấn Kiệt" width="400" height="480" class="aspect-[5/6] w-full object-cover" loading="lazy">
-            </div>
-            <div class="flex flex-1 flex-col pt-5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="font-display text-2xl">Tuấn Kiệt</h2>
-                <span class="level-badge">Nhà tạo mẫu</span>
-              </div>
-              <p class="text-sm text-mute">Nhà tạo mẫu · Làm việc Thứ Ba–Thứ Tư, Thứ Sáu–Thứ Bảy</p>
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-mute">Tuấn Kiệt trưởng thành từ chương trình đào tạo của salon và có sở trường sấy tóc dài bóng mượt, tạo kiểu dự tiệc.</p>
-              <ul class="mt-4 flex flex-wrap gap-2" aria-label="Chuyên môn">
-                <li class="tag">Sấy tạo kiểu</li>
-                <li class="tag">Tạo kiểu dự tiệc</li>
-                <li class="tag">Tóc dài layer</li>
-              </ul>
-              <a href="book.html?stylist=tkiet" class="btn-outline mt-6 self-start">Đặt lịch cùng Tuấn Kiệt</a>
-            </div>
-          </article>
-
-          <!-- Thanh Trúc -->
-          <article id="ttruc" class="team-card reveal" data-team-member data-cats="hair shampoo">
-            <div class="overflow-hidden rounded-t-full bg-blush">
-              <img src="assets/img/team/ttruc.png" alt="Chân dung minh họa của Thanh Trúc" width="400" height="480" class="aspect-[5/6] w-full object-cover" loading="lazy">
-            </div>
-            <div class="flex flex-1 flex-col pt-5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="font-display text-2xl">Thanh Trúc</h2>
-                <span class="level-badge">Nhà tạo mẫu</span>
-              </div>
-              <p class="text-sm text-mute">Chuyên viên gội đầu · Làm việc Thứ Ba–Chủ Nhật</p>
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-mute">Liệu trình gội đầu dưỡng sinh của Thanh Trúc luôn được khách đặt lịch trước. Bạn sẽ được thư giãn sâu với kỹ thuật bấm huyệt chuẩn xác và mái tóc mềm mượt hương thảo mộc.</p>
-              <ul class="mt-4 flex flex-wrap gap-2" aria-label="Chuyên môn">
-                <li class="tag">Gội đầu dưỡng sinh thảo dược</li>
-                <li class="tag">Thanh lọc da đầu chuyên sâu</li>
-                <li class="tag">Ủ hấp phục hồi tóc</li>
-              </ul>
-              <a href="book.html?stylist=ttruc" class="btn-outline mt-6 self-start">Đặt lịch cùng Thanh Trúc</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-cream py-20" aria-labelledby="levels-title">
-      <div class="container-x">
-        <div class="reveal max-w-2xl">
-          <p class="eyebrow">Bảng giá theo cấp bậc</p>
-          <h2 id="levels-title" class="section-title mt-3">Lựa chọn mức phí phù hợp với kinh nghiệm chuyên viên</h2>
-          <p class="mt-5 leading-relaxed text-mute">Giá dịch vụ tóc và nhuộm màu tăng nhẹ theo từng cấp bậc. Các dịch vụ gội đầu dưỡng sinh giữ nguyên một mức giá đồng nhất dù bạn đặt lịch với bất kỳ ai.</p>
-        </div>
-        <div class="mt-10 grid gap-6 md:grid-cols-3">
-          <div class="card reveal p-7"><p class="eyebrow">Nhà tạo mẫu</p><p class="mt-3 font-display text-3xl">Tiêu chuẩn</p><p class="mt-2 text-sm leading-relaxed text-mute">Đầy đủ chứng chỉ hành nghề, tối thiểu hai năm làm việc trực tiếp.</p></div>
-          <div class="card reveal p-7"><p class="eyebrow">Nhà tạo mẫu cao cấp</p><p class="mt-3 font-display text-3xl">+20%</p><p class="mt-2 text-sm leading-relaxed text-mute">Từ năm năm kinh nghiệm trở lên, được đào tạo chuyên sâu về màu hoặc cắt tạo kiểu.</p></div>
-          <div class="card reveal p-7"><p class="eyebrow">Giám đốc sáng tạo</p><p class="mt-3 font-display text-3xl">+40%</p><p class="mt-2 text-sm leading-relaxed text-mute">Các chuyên viên giàu kinh nghiệm nhất, trực tiếp đào tạo đội ngũ.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-20" aria-labelledby="join-title">
-      <div class="container-x reveal grid items-center gap-8 rounded-[2rem] border border-line p-8 sm:p-12 lg:grid-cols-[1.4fr_1fr]">
-        <div>
-          <h2 id="join-title" class="font-display text-3xl">Gia nhập đội ngũ</h2>
-          <p class="mt-3 max-w-xl leading-relaxed text-mute">Chúng tôi đang tìm kiếm một chuyên viên nhuộm màu cấp Cao cấp và một chuyên viên gội đầu dưỡng sinh. Được đào tạo có hưởng lương, làm việc bốn ngày mỗi tuần và không áp doanh số.</p>
-        </div>
-        <a href="contact.html?topic=careers" class="btn-outline justify-self-start lg:justify-self-end">Liên hệ ứng tuyển</a>
+        <!-- Thanh Trúc -->
+        <article id="ttruc" class="team-card reveal">
+          <div class="overflow-hidden rounded-t-full bg-blush">
+            <img src="assets/img/team/ttruc.png" alt="Chân dung minh họa của Thanh Trúc" width="400" height="480" class="aspect-[5/6] w-full object-cover" loading="lazy">
+          </div>
+          <h2 class="mt-4 font-display text-2xl">Thanh Trúc</h2>
+        </article>
       </div>
     </section>
   </main>
@@ -231,7 +127,6 @@
           <li><a href="services.html" class="footer-link">Dịch vụ &amp; bảng giá</a></li>
           <li><a href="team.html" class="footer-link">Đội ngũ của chúng tôi</a></li>
           <li><a href="gallery.html" class="footer-link">Thư viện</a></li>
-          <li><a href="gift-cards.html" class="footer-link">Thẻ quà tặng</a></li>
           <li><a href="about.html" class="footer-link">Về Flora</a></li>
           <li><a href="book.html" class="footer-link">Đặt lịch trực tuyến</a></li>
         </ul>
