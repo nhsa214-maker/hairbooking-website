@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cổng nội bộ — Flora Hair</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap">
+  <style>
+    :root {
+      --bg: #eceee3;
+      --surface: #f8f9f4;
+      --white: #ffffff;
+      --ink: #232d21;
+      --ink-soft: #344331;
+      --mute: #5c6659;
+      --line: #cfd5c4;
+      --line-soft: #dfe4d4;
+      --plum: #6d4c5b;
+      --plum-soft: #f2e8ec;
+      --warn-bg: #f6ebd1;
+      --warn-fg: #7a520d;
+      --ok-bg: #dcebe0;
+      --ok-fg: #1f5c35;
+      --err-bg: #f4dfde;
+      --err-fg: #842b28;
+      --today-bg: #f2f5ea;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    button, input, select { font-family: inherit; font-size: inherit; }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--bg);
+    }
+    .brand svg { width: 34px; height: 34px; color: #d8c2ca; flex-shrink: 0; }
+    .brand-name { font-family: "Playfair Display", Georgia, serif; font-size: 1.35rem; font-weight: 600; line-height: 1.05; }
+    .brand-sub { font-size: .74rem; opacity: .72; letter-spacing: .04em; }
+
+    .who-box {
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: rgba(236, 238, 227, .08);
+      border: 1px solid rgba(236, 238, 227, .14);
+    }
+    .role-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: var(--plum);
+      color: #fff;
+    }
+    .who-name { margin-top: 6px; font-weight: 600; font-size: .95rem; }
+
+    .side-nav { display: flex; flex-direction: column; gap: 6px; }
+    .nav-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: rgba(236, 238, 227, .82);
+      padding: 10px 13px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 500;
+      transition: background .15s, color .15s;
+    }
+    .nav-btn:hover { background: rgba(236, 238, 227, .1); color: #fff; }
+    .nav-btn[aria-current="page"] { background: var(--bg); color: var(--ink); font-weight: 600; }
+    .nav-count {
+      min-width: 22px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 600;
+      text-align: center;
+      background: var(--plum);
+      color: #fff;
+    }
+
+    .side-foot {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .side-foot .btn-outline {
+      background: transparent;
+      border-color: rgba(236, 238, 227, .28);
+      color: var(--bg);
+    }
+    .side-foot .btn-outline:hover { background: rgba(236, 238, 227, .12); }
+
+    .main-col { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 28px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-sub { margin: 4px 0 0; font-size: .85rem; color: var(--mute); }
+    .content { padding: 24px 28px 40px; max-width: 1240px; width: 100%; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-label { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); }
+    .kpi-value { font-family: "Playfair Display", Georgia, serif; font-size: 2rem; font-weight: 700; margin: 4px 0 2px; line-height: 1.1; }
+    .kpi-note { font-size: .78rem; color: var(--mute); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: .82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: .15s;
+    }
+    .chip:hover { border-color: #9ba58d; }
+    .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+    .field-label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: 5px; }
+    .field {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: .88rem;
+      outline: none;
+    }
+    .field:focus { border-color: var(--plum); box-shadow: 0 0 0 3px var(--plum-soft); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      font-size: .85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: .15s;
+      white-space: nowrap;
+    }
+    .btn-sm { padding: 6px 12px; font-size: .78rem; }
+    .btn-lg { padding: 12px 24px; font-size: .95rem; font-weight: 600; }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { background: var(--ink-soft); }
+    .btn-plum { background: var(--plum); color: #fff; }
+    .btn-plum:hover { filter: brightness(1.06); }
+    .btn-outline { background: var(--white); border-color: var(--line); color: var(--ink); }
+    .btn-outline:hover { background: var(--line-soft); }
+    .btn-danger { background: var(--err-bg); color: var(--err-fg); border-color: #e4c2c0; }
+    .btn-danger:hover { filter: brightness(.96); }
+
+    .table-card { padding: 0; overflow: hidden; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+    th {
+      font-size: .73rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--mute);
+      background: #f1f3ea;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tr.is-today-row { background: var(--today-bg); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .73rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .st-pending { background: var(--warn-bg); color: var(--warn-fg); }
+    .st-confirmed { background: var(--ok-bg); color: var(--ok-fg); }
+    .st-cancelled { background: var(--err-bg); color: var(--err-fg); }
+    .st-today { background: var(--ink); color: var(--bg); margin-left: 6px; font-size: .68rem; padding: 2px 7px; }
+    .st-done { background: var(--plum-soft); color: var(--plum); }
+
+    .staff-sum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .staff-sum-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .shift-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--mute);
+    }
+    .shift-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #b5bca9;
+    }
+    .shift-on { color: var(--ok-fg); }
+    .shift-on::before { background: #268448; }
+    .staff-sum-nums {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      font-size: .76rem;
+      color: var(--mute);
+    }
+    .staff-sum-nums strong { display: block; font-size: 1.15rem; color: var(--ink); }
+
+    .cust-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .cust-tag {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: .75rem;
+    }
+
+    .clock-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .clock-time {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 4px 0 6px;
+    }
+
+    .muted { font-size: .78rem; color: var(--mute); }
+    .err { margin: 0; font-size: .82rem; color: var(--err-fg); min-height: 1.1em; }
+
+    dialog {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 0;
+      width: min(440px, calc(100vw - 24px));
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 28px 65px -24px rgba(35, 45, 33, .45);
+    }
+    dialog::backdrop { background: rgba(35, 45, 33, .45); }
+    .modal-head, .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 20px;
+    }
+    .modal-head { border-bottom: 1px solid var(--line-soft); }
+    .modal-foot { border-top: 1px solid var(--line-soft); justify-content: flex-end; }
+    .modal-body { padding: 16px 20px; display: grid; gap: 12px; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: .84rem;
+      font-weight: 500;
+      box-shadow: 0 14px 30px -14px rgba(35, 45, 33, .55);
+    }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; gap: 12px; padding: 16px; }
+      .side-nav { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; }
+      .side-foot { flex-direction: row; margin-top: 0; }
+      .kpi-grid, .kpi-grid-2 { grid-template-columns: 1fr; }
+      .topbar, .content { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(0 16 16)" opacity="0.55"/>
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(72 16 16)" opacity="0.64"/>
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(144 16 16)" opacity="0.73"/>
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(216 16 16)" opacity="0.82"/>
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(288 16 16)" opacity="0.91"/>
+          <circle cx="16" cy="16" r="3.4" fill="#232d21"/>
+        </svg>
+        <div>
+          <div class="brand-name">Flora</div>
+          <div class="brand-sub">Cổng nội bộ</div>
+        </div>
+      </div>
+
+      <div class="who-box">
+        <span id="role-badge" class="role-pill">Chủ salon</span>
+        <div id="who-name" class="who-name"></div>
+      </div>
+
+      <nav id="side-nav" class="side-nav" aria-label="Điều hướng nội bộ"></nav>
+
+      <div class="side-foot">
+        <button type="button" id="btn-reset-demo" class="btn btn-outline btn-sm" hidden>Khôi phục dữ liệu mẫu</button>
+        <button type="button" id="btn-logout" class="btn btn-plum btn-sm">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title" style="font-size:1.65rem;">Lịch hẹn</h1>
+          <p id="page-sub" class="topbar-sub"></p>
+        </div>
+        <button type="button" id="topbar-action" class="btn btn-primary" hidden></button>
+      </header>
+      <main id="app-main" class="content"></main>
+    </div>
+  </div>
+
+  <!-- Modal thêm nhân viên (dành cho Chủ salon) -->
+  <dialog id="dlg-staff">
+    <form id="form-staff" novalidate>
+      <div class="modal-head">
+        <h2 style="font-size:1.3rem;">Thêm tài khoản nhân viên</h2>
+        <button type="button" class="btn btn-outline btn-sm" data-close>Đóng</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label for="st-name" class="field-label">Họ và tên nhân viên</label>
+          <input id="st-name" class="field" placeholder="Ví dụ: Hoàng Nam" required>
+        </div>
+        <div>
+          <label for="st-email" class="field-label">Email đăng nhập</label>
+          <input id="st-email" type="email" class="field" placeholder="nam@florahair.example" required>
+        </div>
+        <div>
+          <label for="st-phone" class="field-label">Số điện thoại (tùy chọn)</label>
+          <input id="st-phone" type="tel" class="field" placeholder="0909 000 111">
+        </div>
+        <div>
+          <label for="st-pass" class="field-label">Mật khẩu (tối thiểu 6 ký tự)</label>
+          <input id="st-pass" type="text" class="field" value="123456" required>
+        </div>
+        <p id="st-err" class="err" role="alert"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" data-close>Hủy</button>
+        <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var KEYS = {
+      users: 'flora-users',
+      session: 'flora-session',
+      bookings: 'flora-bookings',
+      attendance: 'flora-attendance'
+    };
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var SERVICES = {
+      'signature-cut': 'Cắt thiết kế và sấy tạo kiểu',
+      'restyle': 'Tư vấn và cắt đổi kiểu tóc',
+      'blow-dry': 'Gội sấy tạo kiểu bồng bềnh',
+      'short-cut': 'Cắt tóc ngắn tỉa gọn dáng',
+      'event-styling': 'Tạo kiểu và búi tóc dự tiệc',
+      'balayage': 'Nhuộm Balayage phủ bóng',
+      'full-colour': 'Nhuộm toàn bộ và phục hồi liên kết',
+      'root-touch-up': 'Nhuộm dặm chân phủ bạc',
+      'half-highlights': 'Nhuộm highlight tạo điểm sáng',
+      'gloss': 'Phủ bóng và cân chỉnh sắc tóc',
+      'herbal-head-spa': 'Gội đầu dưỡng sinh thảo dược',
+      'scalp-detox-wash': 'Gội thanh lọc và tẩy tế bào chết da đầu',
+      'luxury-royal-head-spa': 'Gội dưỡng sinh chuyên sâu kết hợp đá nóng',
+      'hair-mask-addon': 'Ủ hấp phục hồi tóc (dịch vụ thêm)'
+    };
+
+    var STATUS_META = {
+      pending: { label: 'Chờ duyệt', cls: 'st-pending' },
+      confirmed: { label: 'Đã duyệt', cls: 'st-confirmed' },
+      cancelled: { label: 'Đã hủy', cls: 'st-cancelled' }
+    };
+
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var money = function (n) { return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(n || 0); };
+
+    function dateOffset(offset) {
+      var d = new Date();
+      d.setDate(d.getDate() + offset);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function todayStr() { return dateOffset(0); }
+    function nowHHMM() {
+      var d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    function fmtDate(ds) {
+      if (!ds) return '';
+      var p = ds.split('-');
+      return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ds;
+    }
+    function toMin(t) { var p = String(t || '').split(':'); return p.length === 2 ? (+p[0] * 60 + +p[1]) : NaN; }
+    function diffText(inTime, outTime) {
+      if (!outTime) return 'Đang trong ca';
+      var a = toMin(inTime), b = toMin(outTime);
+      if (isNaN(a) || isNaN(b) || b < a) return '—';
+      var m = b - a, h = Math.floor(m / 60), mm = m % 60;
+      return h ? (mm ? h + 'g ' + mm + 'p' : h + ' giờ') : mm + ' phút';
+    }
+
+    function read(key, fallback) {
+      try {
+        var r = localStorage.getItem(key);
+        return r ? JSON.parse(r) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function write(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* full */ }
+    }
+
+    // Đồng bộ đúng 5 nhân viên theo team.html (mật khẩu chung: 123456)
+    function seedUsers() {
+      return [
+        { id: 'u-admin-1', name: 'Chủ Flora Hair', email: 'admin@florahair.example', phone: '0909123456', password: '123456', role: 'admin' },
+        { id: 'u-staff-manh', name: 'Minh Anh', email: 'manh@florahair.example', phone: '0901112201', password: '123456', role: 'staff' },
+        { id: 'u-staff-hnam', name: 'Hoàng Nam', email: 'hnam@florahair.example', phone: '0901112202', password: '123456', role: 'staff' },
+        { id: 'u-staff-klinh', name: 'Khánh Linh', email: 'klinh@florahair.example', phone: '0901112203', password: '123456', role: 'staff' },
+        { id: 'u-staff-tkiet', name: 'Tuấn Kiệt', email: 'tkiet@florahair.example', phone: '0901112204', password: '123456', role: 'staff' },
+        { id: 'u-staff-ttruc', name: 'Thanh Trúc', email: 'ttruc@florahair.example', phone: '0901112205', password: '123456', role: 'staff' },
+        { id: 'u-cust-1', name: 'Ngọc Mai', email: 'khach@florahair.example', phone: '0908111222', password: '123456', role: 'customer' }
+      ];
+    }
+    function seedBookings() { return []; }
+    function seedAttendance() { return []; }
+
+    function normalizeBookings(list) {
+      if (!Array.isArray(list)) return [];
+      return list.map(function (b) {
+        var st = b.status;
+        if (st === 'in_progress' || st === 'completed') st = 'confirmed';
+        if (!STATUS_META[st]) st = 'pending';
+        return {
+          ref: b.ref || '',
+          userId: b.userId || '',
+          customer: b.customer || '',
+          phone: b.phone || '',
+          email: b.email || '',
+          services: Array.isArray(b.services) ? b.services : [],
+          date: b.date || '',
+          time: b.time || '',
+          mins: typeof b.mins === 'number' ? b.mins : 0,
+          total: typeof b.total === 'number' ? b.total : 0,
+          status: st,
+          notes: b.notes || '',
+          doneById: b.doneById || '',
+          doneByName: b.doneByName || '',
+          doneAt: b.doneAt || ''
+        };
+      });
+    }
+
+    // Seed nếu localStorage chưa có
+    try {
+      if (localStorage.getItem(KEYS.users) === null) write(KEYS.users, seedUsers());
+      if (localStorage.getItem(KEYS.bookings) === null) write(KEYS.bookings, seedBookings());
+      if (localStorage.getItem(KEYS.attendance) === null) write(KEYS.attendance, seedAttendance());
+    } catch (e) { /* blocked */ }
+
+    function loadStateUsers() {
+      var u = read(KEYS.users, null);
+      return Array.isArray(u) && u.length ? u : seedUsers();
+    }
+
+    function checkAccess() {
+      var s = read(KEYS.session, null);
+      if (!s || !s.id) {
+        window.location.replace('login.html');
+        return null;
+      }
+      var u = loadStateUsers().find(function (x) { return x.id === s.id && x.role === s.role; });
+      if (!u) {
+        try { localStorage.removeItem(KEYS.session); } catch (e) {}
+        window.location.replace('login.html');
+        return null;
+      }
+      if (u.role === 'customer') {
+        window.location.replace('index.html');
+        return null;
+      }
+      return u;
+    }
+
+    var currentUser = checkAccess();
+    if (!currentUser) return;
+
+    var state = {
+      users: loadStateUsers(),
+      bookings: normalizeBookings(read(KEYS.bookings, [])),
+      attendance: read(KEYS.attendance, []),
+      tab: currentUser.role === 'admin' ? 'bookings' : 'staff-today',
+      bkFilter: 'all',
+      staffScope: 'all',
+      search: '',
+      attDate: '',
+      attStaff: 'all'
+    };
+    if (!Array.isArray(state.attendance)) state.attendance = [];
+
+    var toastTimer = null;
+    function toast(msg) {
+      var el = $('#toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.hidden = true; }, 2600);
+    }
+
+    function svcNames(ids) {
+      return (ids || []).map(function (id) { return SERVICES[id] || id; }).join(', ');
+    }
+
+    function getTabs() {
+      if (currentUser.role === 'admin') {
+        var pend = state.bookings.filter(function (b) { return b.status === 'pending'; }).length;
+        return [
+          { id: 'bookings', label: 'Lịch hẹn', count: pend || null, title: 'Duyệt lịch hẹn', sub: 'Xem lịch khách đặt và bấm Duyệt hoặc Hủy.' },
+          { id: 'attendance', label: 'Chấm công & Khách', title: 'Chấm công & Lượt khách', sub: 'Theo dõi giờ vào/ra và khách từng nhân viên đã làm.' },
+          { id: 'staff', label: 'Nhân viên', title: 'Tài khoản nhân viên', sub: 'Tạo hoặc xóa tài khoản đăng nhập cho nhân viên.' }
+        ];
+      }
+      var todo = state.bookings.filter(function (b) { return b.status === 'confirmed' && !b.doneById; }).length;
+      return [
+        { id: 'staff-today', label: 'Chấm công & Khách', count: todo || null, title: 'Ca làm của tôi', sub: 'Bấm vào/tan ca và xác nhận khách bạn đã làm.' },
+        { id: 'staff-history', label: 'Lịch sử chấm công', title: 'Lịch sử chấm công', sub: 'Xem lại ngày giờ vào/ra và số khách đã làm.' }
+      ];
+    }
+
+    // ============ ADMIN VIEWS ============
+    function viewAdminBookings() {
+      var today = todayStr();
+      var pendCnt = state.bookings.filter(function (b) { return b.status === 'pending'; }).length;
+      var apprToday = state.bookings.filter(function (b) { return b.status === 'confirmed' && b.date === today; }).length;
+      var doneToday = state.bookings.filter(function (b) { return b.status === 'confirmed' && b.date === today && b.doneById; }).length;
+
+      var list = state.bookings.slice();
+      if (state.bkFilter !== 'all') list = list.filter(function (b) { return b.status === state.bkFilter; });
+      if (state.search.trim()) {
+        var q = state.search.trim().toLowerCase();
+        list = list.filter(function (b) { return (b.ref + ' ' + b.customer + ' ' + b.phone).toLowerCase().indexOf(q) !== -1; });
+      }
+      var order = { pending: 0, confirmed: 1, cancelled: 2 };
+      list.sort(function (a, b) {
+        if (order[a.status] !== order[b.status]) return order[a.status] - order[b.status];
+        return (a.date + ' ' + a.time).localeCompare(b.date + ' ' + b.time);
+      });
+
+      var chips = [
+        { id: 'all', label: 'Tất cả' },
+        { id: 'pending', label: 'Chờ duyệt (' + pendCnt + ')' },
+        { id: 'confirmed', label: 'Đã duyệt' },
+        { id: 'cancelled', label: 'Đã hủy' }
+      ];
+
+      var rows = list.length ? list.map(function (b) {
+        var st = STATUS_META[b.status] || STATUS_META.pending;
+        var isToday = b.date === today;
+        var acts = '';
+        if (b.status === 'pending') {
+          acts = '<button type="button" class="btn btn-primary btn-sm" data-status="confirmed" data-ref="' + esc(b.ref) + '">Duyệt</button> ' +
+                 '<button type="button" class="btn btn-danger btn-sm" data-status="cancelled" data-ref="' + esc(b.ref) + '">Hủy</button>';
+        } else if (b.status === 'confirmed' && !b.doneById) {
+          acts = '<button type="button" class="btn btn-danger btn-sm" data-status="cancelled" data-ref="' + esc(b.ref) + '">Hủy</button>';
+        } else {
+          acts = '<span class="muted">' + (b.doneByName ? 'Đã hoàn tất' : '—') + '</span>';
+        }
+        return '<tr class="' + (isToday ? 'is-today-row' : '') + '">' +
+          '<td><strong>' + esc(b.ref) + '</strong><div class="muted">' + fmtDate(b.date) + ' · ' + esc(b.time) + (isToday ? '<span class="badge st-today">Hôm nay</span>' : '') + '</div></td>' +
+          '<td><strong>' + esc(b.customer) + '</strong><div class="muted">' + esc(b.phone) + '</div></td>' +
+          '<td style="max-width:260px;">' + esc(svcNames(b.services)) + '<div class="muted"><strong>' + money(b.total) + '</strong>' + (b.notes ? ' · ' + esc(b.notes) : '') + '</div></td>' +
+          '<td><span class="badge ' + st.cls + '">' + st.label + '</span>' +
+            (b.doneByName ? '<div style="margin-top:5px;"><span class="badge st-done">Đã làm: ' + esc(b.doneByName) + '</span></div>' : '') +
+          '</td>' +
+          '<td style="white-space:nowrap;">' + acts + '</td>' +
+        '</tr>';
+      }).join('') : '<tr><td colspan="5" class="muted">Không có lịch hẹn nào phù hợp.</td></tr>';
+
+      return '<div class="kpi-grid">' +
+        '<div class="card"><div class="kpi-label">Chờ duyệt</div><div class="kpi-value" style="color:var(--warn-fg);">' + pendCnt + '</div><div class="kpi-note">Cần chủ salon xem xét</div></div>' +
+        '<div class="card"><div class="kpi-label">Đã duyệt hôm nay</div><div class="kpi-value">' + apprToday + '</div><div class="kpi-note">Ngày ' + fmtDate(today) + '</div></div>' +
+        '<div class="card"><div class="kpi-label">Đã làm hôm nay</div><div class="kpi-value" style="color:var(--ok-fg);">' + doneToday + '</div><div class="kpi-note">Nhân viên đã xác nhận</div></div>' +
+      '</div>' +
+      '<div class="toolbar">' +
+        '<div class="chips">' + chips.map(function (c) {
+          return '<button type="button" class="chip" data-bk-filter="' + c.id + '" aria-pressed="' + (state.bkFilter === c.id) + '">' + c.label + '</button>';
+        }).join('') + '</div>' +
+        '<input id="search-booking" type="search" class="field" style="max-width:250px;" placeholder="Tìm mã FL-, tên, SĐT..." value="' + esc(state.search) + '">' +
+      '</div>' +
+      '<div class="card table-card"><div class="table-wrap"><table><thead><tr>' +
+        '<th>Mã &amp; Thời gian</th><th>Khách hàng</th><th>Dịch vụ</th><th>Trạng thái</th><th>Thao tác</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+    }
+
+    function viewAdminAttendance() {
+      var staffList = state.users.filter(function (u) { return u.role === 'staff'; });
+      var today = todayStr();
+
+      var attFiltered = state.attendance.filter(function (a) {
+        if (state.attDate && a.date !== state.attDate) return false;
+        if (state.attStaff !== 'all' && a.staffId !== state.attStaff) return false;
+        return true;
+      });
+      var doneFiltered = state.bookings.filter(function (b) {
+        if (!b.doneById) return false;
+        if (state.attDate && b.date !== state.attDate) return false;
+        if (state.attStaff !== 'all' && b.doneById !== state.attStaff) return false;
+        return true;
+      });
+
+      var rowsData = attFiltered.map(function (a) {
+        return { kind: 'att', staffId: a.staffId, staffName: a.staffName, date: a.date, checkIn: a.checkIn, checkOut: a.checkOut };
+      });
+      var attKeySet = {};
+      attFiltered.forEach(function (a) { attKeySet[a.staffId + '|' + a.date] = true; });
+      var extraSet = {};
+      doneFiltered.forEach(function (b) {
+        var k = b.doneById + '|' + b.date;
+        if (!attKeySet[k] && !extraSet[k]) {
+          extraSet[k] = true;
+          rowsData.push({ kind: 'no-att', staffId: b.doneById, staffName: b.doneByName || 'Nhân viên', date: b.date, checkIn: null, checkOut: null });
+        }
+      });
+
+      rowsData.sort(function (a, b) {
+        if (a.date !== b.date) return b.date.localeCompare(a.date);
+        return (b.checkIn || '').localeCompare(a.checkIn || '');
+      });
+
+      var sumCards = staffList.map(function (s) {
+        var shifts = attFiltered.filter(function (a) { return a.staffId === s.id; }).length;
+        var clients = doneFiltered.filter(function (b) { return b.doneById === s.id; }).length;
+        var onNow = state.attendance.some(function (a) { return a.staffId === s.id && a.date === today && !a.checkOut; });
+        return '<div class="card staff-sum-card">' +
+          '<h3>' + esc(s.name) + '</h3>' +
+          '<span class="shift-dot ' + (onNow ? 'shift-on' : 'shift-off') + '">' + (onNow ? 'Đang trong ca' : 'Chưa vào ca') + '</span>' +
+          '<div class="staff-sum-nums"><span><strong>' + shifts + '</strong>buổi công</span><span><strong>' + clients + '</strong>khách đã làm</span></div>' +
+        '</div>';
+      }).join('');
+
+      var rows = rowsData.length ? rowsData.map(function (r) {
+        var custs = state.bookings.filter(function (b) { return b.doneById === r.staffId && b.date === r.date; });
+        var custHtml = custs.length
+          ? '<div class="cust-tags">' + custs.map(function (c) {
+              return '<span class="cust-tag">' + esc(c.customer) + ' (' + esc(c.time) + ')</span>';
+            }).join('') + '</div><div class="muted" style="margin-top:4px;">Tổng: ' + custs.length + ' khách</div>'
+          : '<span class="muted">Chưa ghi nhận khách</span>';
+        return '<tr class="' + (r.date === today ? 'is-today-row' : '') + '">' +
+          '<td><strong>' + esc(r.staffName) + '</strong></td>' +
+          '<td>' + fmtDate(r.date) + (r.date === today ? '<span class="badge st-today">Hôm nay</span>' : '') + '</td>' +
+          '<td>' + (r.checkIn ? esc(r.checkIn) : '<span class="muted">Chưa chấm công</span>') + '</td>' +
+          '<td>' + (r.checkIn ? (r.checkOut ? esc(r.checkOut) : '<span class="badge st-confirmed">Đang làm</span>') : '—') + '</td>' +
+          '<td>' + (r.checkIn ? diffText(r.checkIn, r.checkOut) : '—') + '</td>' +
+          '<td>' + custHtml + '</td>' +
+        '</tr>';
+      }).join('') : '<tr><td colspan="6" class="muted">Chưa có dữ liệu chấm công trong bộ lọc này.</td></tr>';
+
+      return '<div class="toolbar">' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+          '<select id="att-staff" class="field" style="width:auto;min-width:170px;">' +
+            '<option value="all">Tất cả nhân viên</option>' +
+            staffList.map(function (s) {
+              return '<option value="' + esc(s.id) + '"' + (state.attStaff === s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>';
+            }).join('') +
+          '</select>' +
+          '<input id="att-date" type="date" class="field" style="width:auto;" value="' + esc(state.attDate) + '">' +
+          '<button type="button" class="btn btn-outline btn-sm" data-att-quick="today">Hôm nay</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" data-att-quick="all">Tất cả ngày</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="staff-sum-grid">' + (sumCards || '<div class="card muted">Chưa có nhân viên nào.</div>') + '</div>' +
+      '<div class="card table-card"><div class="table-wrap"><table><thead><tr>' +
+        '<th>Nhân viên</th><th>Ngày</th><th>Giờ vào</th><th>Giờ ra</th><th>Tổng giờ</th><th>Khách đã làm</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+    }
+
+    function viewAdminStaff() {
+      var staffList = state.users.filter(function (u) { return u.role === 'staff'; });
+      var rows = staffList.length ? staffList.map(function (s) {
+        var shifts = state.attendance.filter(function (a) { return a.staffId === s.id; }).length;
+        var doneCnt = state.bookings.filter(function (b) { return b.doneById === s.id; }).length;
+        return '<tr>' +
+          '<td><strong>' + esc(s.name) + '</strong></td>' +
+          '<td>' + esc(s.email) + '</td>' +
+          '<td>' + (s.phone ? esc(s.phone) : '<span class="muted">—</span>') + '</td>' +
+          '<td>' + shifts + ' buổi</td>' +
+          '<td>' + doneCnt + ' khách</td>' +
+          '<td><button type="button" class="btn btn-danger btn-sm" data-del-staff="' + esc(s.id) + '">Xóa</button></td>' +
+        '</tr>';
+      }).join('') : '<tr><td colspan="6" class="muted">Chưa có tài khoản nhân viên nào. Bấm "+ Thêm nhân viên" để tạo mới.</td></tr>';
+
+      return '<div class="card table-card"><div class="table-wrap"><table><thead><tr>' +
+        '<th>Họ và tên</th><th>Email đăng nhập</th><th>SĐT</th><th>Số buổi công</th><th>Khách đã làm</th><th>Thao tác</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
+      '<p class="muted" style="margin:12px 2px 0;">Khi xóa nhân viên, tài khoản đó sẽ không thể đăng nhập được nữa; lịch sử khách đã làm và chấm công trước đó vẫn được giữ nguyên. Tài khoản chủ salon hiện tại: <strong>' + esc(currentUser.email) + '</strong>.</p>';
+    }
+
+    // ============ STAFF VIEWS ============
+    function getOpenShift(staffId) {
+      var today = todayStr();
+      return state.attendance.find(function (a) { return a.staffId === staffId && a.date === today && !a.checkOut; }) || null;
+    }
+
+    function viewStaffToday() {
+      var today = todayStr();
+      var openShift = getOpenShift(currentUser.id);
+      var todayDoneShift = state.attendance.filter(function (a) { return a.staffId === currentUser.id && a.date === today && a.checkOut; });
+      var latestFinished = todayDoneShift.length ? todayDoneShift[0] : null;
+
+      var clockStatus = openShift
+        ? '<span class="shift-dot shift-on">Đang trong ca từ ' + esc(openShift.checkIn) + '</span>'
+        : latestFinished
+          ? '<span class="shift-dot shift-off">Đã tan ca lúc ' + esc(latestFinished.checkOut) + ' (' + esc(latestFinished.checkIn) + ' – ' + esc(latestFinished.checkOut) + ')</span>'
+          : '<span class="shift-dot shift-off">Chưa chấm công hôm nay</span>';
+
+      var clockBtn = openShift
+        ? '<button type="button" class="btn btn-plum btn-lg" data-clock="out">Tan ca (' + nowHHMM() + ')</button>'
+        : '<button type="button" class="btn btn-primary btn-lg" data-clock="in">Vào ca (' + nowHHMM() + ')</button>';
+
+      var approved = state.bookings.filter(function (b) { return b.status === 'confirmed'; });
+      if (state.staffScope === 'today') approved = approved.filter(function (b) { return b.date === today; });
+      if (state.search.trim()) {
+        var q = state.search.trim().toLowerCase();
+        approved = approved.filter(function (b) { return (b.ref + ' ' + b.customer + ' ' + b.phone).toLowerCase().indexOf(q) !== -1; });
+      }
+      approved.sort(function (a, b) { return (a.date + ' ' + a.time).localeCompare(b.date + ' ' + b.time); });
+
+      var todayCount = state.bookings.filter(function (b) { return b.status === 'confirmed' && b.date === today; }).length;
+
+      var rows = approved.length ? approved.map(function (b) {
+        var isToday = b.date === today;
+        var doneCell = '';
+        if (!b.doneById) {
+          doneCell = '<button type="button" class="btn btn-primary btn-sm" data-mark-done="' + esc(b.ref) + '">Đã làm ca này</button>';
+        } else if (b.doneById === currentUser.id) {
+          doneCell = '<span class="badge st-confirmed">✓ Tôi đã làm</span> ' +
+            '<button type="button" class="btn btn-outline btn-sm" data-unmark-done="' + esc(b.ref) + '">Hoàn tác</button>';
+        } else {
+          doneCell = '<span class="badge st-done">Đã làm: ' + esc(b.doneByName) + '</span>';
+        }
+        return '<tr class="' + (isToday ? 'is-today-row' : '') + '">' +
+          '<td><strong>' + esc(b.ref) + '</strong><div class="muted">' + fmtDate(b.date) + ' · ' + esc(b.time) + (isToday ? '<span class="badge st-today">Hôm nay</span>' : '') + '</div></td>' +
+          '<td><strong>' + esc(b.customer) + '</strong><div class="muted">' + esc(b.phone) + '</div></td>' +
+          '<td style="max-width:260px;">' + esc(svcNames(b.services)) + '</td>' +
+          '<td style="white-space:nowrap;">' + doneCell + '</td>' +
+        '</tr>';
+      }).join('') : '<tr><td colspan="4" class="muted">Chưa có lịch hẹn đã duyệt nào trong mục này.</td></tr>';
+
+      return '<section class="card clock-card">' +
+        '<div>' +
+          '<div class="kpi-label">Chấm công · ' + fmtDate(today) + '</div>' +
+          '<div class="clock-time" id="live-clock">' + nowHHMM() + '</div>' +
+          clockStatus +
+        '</div>' +
+        '<div>' + clockBtn + '</div>' +
+      '</section>' +
+      '<div class="toolbar">' +
+        '<div class="chips">' +
+          '<button type="button" class="chip" data-staff-scope="all" aria-pressed="' + (state.staffScope === 'all') + '">Tất cả đã duyệt</button>' +
+          '<button type="button" class="chip" data-staff-scope="today" aria-pressed="' + (state.staffScope === 'today') + '">Chỉ hôm nay (' + todayCount + ')</button>' +
+        '</div>' +
+        '<input id="search-booking" type="search" class="field" style="max-width:250px;" placeholder="Tìm mã FL-, tên khách..." value="' + esc(state.search) + '">' +
+      '</div>' +
+      '<div class="card table-card"><div class="table-wrap"><table><thead><tr>' +
+        '<th>Mã &amp; Giờ</th><th>Khách hàng</th><th>Dịch vụ</th><th>Xác nhận làm</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+    }
+
+    function viewStaffHistory() {
+      var mine = state.attendance.filter(function (a) { return a.staffId === currentUser.id; })
+        .sort(function (a, b) {
+          if (a.date !== b.date) return b.date.localeCompare(a.date);
+          return (b.checkIn || '').localeCompare(a.checkIn || '');
+        });
+      var myDone = state.bookings.filter(function (b) { return b.doneById === currentUser.id; });
+
+      var rows = mine.length ? mine.map(function (a) {
+        var custs = myDone.filter(function (b) { return b.date === a.date; });
+        var custHtml = custs.length
+          ? '<div class="cust-tags">' + custs.map(function (c) { return '<span class="cust-tag">' + esc(c.customer) + ' (' + esc(c.time) + ')</span>'; }).join('') + '</div>'
+          : '<span class="muted">Chưa ghi nhận</span>';
+        return '<tr>' +
+          '<td><strong>' + fmtDate(a.date) + '</strong></td>' +
+          '<td>' + esc(a.checkIn) + '</td>' +
+          '<td>' + (a.checkOut ? esc(a.checkOut) : '<span class="badge st-confirmed">Đang làm</span>') + '</td>' +
+          '<td>' + diffText(a.checkIn, a.checkOut) + '</td>' +
+          '<td>' + custHtml + '</td>' +
+        '</tr>';
+      }).join('') : '<tr><td colspan="5" class="muted">Bạn chưa có dữ liệu chấm công nào.</td></tr>';
+
+      return '<div class="kpi-grid kpi-grid-2">' +
+        '<div class="card"><div class="kpi-label">Tổng buổi chấm công</div><div class="kpi-value">' + mine.length + '</div><div class="kpi-note">Đã lưu trên hệ thống</div></div>' +
+        '<div class="card"><div class="kpi-label">Tổng lượt khách đã làm</div><div class="kpi-value" style="color:var(--ok-fg);">' + myDone.length + '</div><div class="kpi-note">Tính trên lịch đã xác nhận</div></div>' +
+      '</div>' +
+      '<div class="card table-card"><div class="table-wrap"><table><thead><tr>' +
+        '<th>Ngày</th><th>Giờ vào</th><th>Giờ ra</th><th>Tổng giờ</th><th>Khách đã làm</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+    }
+
+    function renderApp(keepFocus) {
+      $('#app-shell').hidden = false;
+      var tabs = getTabs();
+      if (!tabs.some(function (t) { return t.id === state.tab; })) state.tab = tabs[0].id;
+      var active = tabs.find(function (t) { return t.id === state.tab; });
+
+      $('#role-badge').textContent = currentUser.role === 'admin' ? 'Chủ salon' : 'Nhân viên';
+      $('#who-name').textContent = currentUser.name;
+      $('#page-title').textContent = active.title;
+      $('#page-sub').textContent = active.sub;
+      $('#btn-reset-demo').hidden = currentUser.role !== 'admin';
+
+      var topBtn = $('#topbar-action');
+      if (currentUser.role === 'admin' && state.tab === 'staff') {
+        topBtn.hidden = false;
+        topBtn.textContent = '+ Thêm nhân viên';
+      } else {
+        topBtn.hidden = true;
+      }
+
+      $('#side-nav').innerHTML = tabs.map(function (t) {
+        return '<button type="button" class="nav-btn" data-tab="' + t.id + '"' + (t.id === state.tab ? ' aria-current="page"' : '') + '>' +
+          '<span>' + esc(t.label) + '</span>' + (t.count ? '<span class="nav-count">' + t.count + '</span>' : '') + '</button>';
+      }).join('');
+
+      var selPos = keepFocus && $('#search-booking') ? $('#search-booking').selectionStart : null;
+      var main = $('#app-main');
+      if (state.tab === 'bookings') main.innerHTML = viewAdminBookings();
+      else if (state.tab === 'attendance') main.innerHTML = viewAdminAttendance();
+      else if (state.tab === 'staff') main.innerHTML = viewAdminStaff();
+      else if (state.tab === 'staff-today') main.innerHTML = viewStaffToday();
+      else if (state.tab === 'staff-history') main.innerHTML = viewStaffHistory();
+
+      if (keepFocus && $('#search-booking')) {
+        var inp = $('#search-booking');
+        inp.focus();
+        if (selPos !== null) inp.setSelectionRange(selPos, selPos);
+      }
+    }
+
+    // Cập nhật đồng hồ thực tế trên màn hình nhân viên
+    setInterval(function () {
+      var clk = $('#live-clock');
+      if (clk) clk.textContent = nowHHMM();
+    }, 15000);
+
+    // Điều hướng sidebar
+    $('#side-nav').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-tab]');
+      if (!btn) return;
+      state.tab = btn.dataset.tab;
+      state.search = '';
+      renderApp();
+    });
+
+    $('#topbar-action').addEventListener('click', function () {
+      $('#form-staff').reset();
+      $('#st-pass').value = '123456';
+      $('#st-err').textContent = '';
+      $('#dlg-staff').showModal();
+    });
+
+    $$('[data-close]').forEach(function (b) {
+      b.addEventListener('click', function () { b.closest('dialog').close(); });
+    });
+
+    $('#btn-logout').addEventListener('click', function () {
+      try { localStorage.removeItem(KEYS.session); } catch (e) {}
+      window.location.replace('login.html');
+    });
+
+    $('#btn-reset-demo').addEventListener('click', function () {
+      if (currentUser.role !== 'admin') return;
+      if (!confirm('Xóa toàn bộ dữ liệu cũ trên trình duyệt (mã đếm lịch, mẫu tóc đã lưu, lịch hẹn, chấm công) và chỉ giữ lại 7 tài khoản mẫu (1 chủ salon, 5 nhân viên, 1 khách hàng)?')) return;
+      try {
+        var oldKeys = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf('flora-') === 0) oldKeys.push(k);
+        }
+        oldKeys.forEach(function (k) { localStorage.removeItem(k); });
+      } catch (err) { /* blocked */ }
+      state.users = seedUsers();
+      state.bookings = seedBookings();
+      state.attendance = seedAttendance();
+      state.bkFilter = 'all';
+      state.staffScope = 'all';
+      state.search = '';
+      state.attDate = '';
+      state.attStaff = 'all';
+      write(KEYS.users, state.users);
+      write(KEYS.bookings, state.bookings);
+      write(KEYS.attendance, state.attendance);
+      var adminSeed = state.users.find(function (u) { return u.id === currentUser.id && u.role === 'admin'; }) ||
+        state.users.find(function (u) { return u.role === 'admin'; });
+      if (adminSeed) {
+        currentUser = adminSeed;
+        write(KEYS.session, {
+          id: adminSeed.id,
+          name: adminSeed.name,
+          email: adminSeed.email,
+          phone: adminSeed.phone || '',
+          role: adminSeed.role
+        });
+      }
+      renderApp();
+      toast('Đã xóa sạch dữ liệu và khôi phục 7 tài khoản mẫu.');
+    });
+
+    // Thêm nhân viên (Chủ salon)
+    $('#form-staff').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#st-name').value.trim();
+      var email = $('#st-email').value.trim().toLowerCase();
+      var phone = $('#st-phone').value.trim();
+      var pass = $('#st-pass').value;
+      if (name.length < 2) { $('#st-err').textContent = 'Vui lòng nhập họ tên nhân viên.'; return; }
+      if (!EMAIL_RE.test(email)) { $('#st-err').textContent = 'Vui lòng nhập email hợp lệ.'; return; }
+      if (pass.length < 6) { $('#st-err').textContent = 'Mật khẩu cần tối thiểu 6 ký tự.'; return; }
+      if (state.users.some(function (u) { return u.email.toLowerCase() === email; })) {
+        $('#st-err').textContent = 'Email này đã tồn tại trong hệ thống.';
+        return;
+      }
+      state.users.push({
+        id: 'u-staff-' + Date.now().toString(36),
+        name: name,
+        email: email,
+        phone: phone,
+        password: pass,
+        role: 'staff'
+      });
+      write(KEYS.users, state.users);
+      $('#dlg-staff').close();
+      renderApp();
+      toast('Đã tạo tài khoản cho ' + name + '.');
+    });
+
+    // Event delegation trong vùng chính
+    $('#app-main').addEventListener('click', function (e) {
+      var t;
+      if ((t = e.target.closest('[data-bk-filter]'))) {
+        state.bkFilter = t.dataset.bkFilter;
+        renderApp();
+        return;
+      }
+      if ((t = e.target.closest('[data-staff-scope]'))) {
+        state.staffScope = t.dataset.staffScope;
+        renderApp();
+        return;
+      }
+      if ((t = e.target.closest('[data-status]')) && currentUser.role === 'admin') {
+        var b = state.bookings.find(function (x) { return x.ref === t.dataset.ref; });
+        if (b) {
+          b.status = t.dataset.status;
+          if (b.status === 'cancelled') { b.doneById = ''; b.doneByName = ''; b.doneAt = ''; }
+          write(KEYS.bookings, state.bookings);
+          renderApp();
+          toast('Đã cập nhật ' + b.ref + ': ' + STATUS_META[b.status].label);
+        }
+        return;
+      }
+      if ((t = e.target.closest('[data-att-quick]'))) {
+        state.attDate = t.dataset.attQuick === 'today' ? todayStr() : '';
+        renderApp();
+        return;
+      }
+      if ((t = e.target.closest('[data-del-staff]')) && currentUser.role === 'admin') {
+        var staff = state.users.find(function (u) { return u.id === t.dataset.delStaff && u.role === 'staff'; });
+        if (!staff) return;
+        if (!confirm('Xóa tài khoản nhân viên "' + staff.name + '"? (Lịch sử cũ vẫn được giữ lại.)')) return;
+        state.users = state.users.filter(function (u) { return u.id !== staff.id; });
+        write(KEYS.users, state.users);
+        renderApp();
+        toast('Đã xóa tài khoản ' + staff.name + '.');
+        return;
+      }
+      if ((t = e.target.closest('[data-clock]')) && currentUser.role === 'staff') {
+        var time = nowHHMM();
+        if (t.dataset.clock === 'in') {
+          if (getOpenShift(currentUser.id)) { toast('Bạn đang trong ca làm rồi.'); return; }
+          state.attendance.unshift({
+            id: 'att-' + Date.now().toString(36),
+            staffId: currentUser.id,
+            staffName: currentUser.name,
+            date: todayStr(),
+            checkIn: time,
+            checkOut: null
+          });
+          write(KEYS.attendance, state.attendance);
+          renderApp();
+          toast('Đã chấm công vào ca lúc ' + time + '.');
+        } else {
+          var open = getOpenShift(currentUser.id);
+          if (!open) { toast('Chưa có ca mở để tan ca.'); return; }
+          open.checkOut = time;
+          write(KEYS.attendance, state.attendance);
+          renderApp();
+          toast('Đã tan ca lúc ' + time + '. Chúc bạn nghỉ ngơi vui vẻ!');
+        }
+        return;
+      }
+      if ((t = e.target.closest('[data-mark-done]')) && currentUser.role === 'staff') {
+        var bk = state.bookings.find(function (x) { return x.ref === t.dataset.markDone; });
+        if (!bk || bk.status !== 'confirmed') return;
+        if (bk.doneById && bk.doneById !== currentUser.id) { toast('Ca này đã được ' + bk.doneByName + ' xác nhận.'); return; }
+        bk.doneById = currentUser.id;
+        bk.doneByName = currentUser.name;
+        bk.doneAt = nowHHMM() + ' ' + fmtDate(todayStr());
+        write(KEYS.bookings, state.bookings);
+        renderApp();
+        toast('Đã ghi nhận bạn làm khách ' + bk.customer + '.');
+        return;
+      }
+      if ((t = e.target.closest('[data-unmark-done]')) && currentUser.role === 'staff') {
+        var bku = state.bookings.find(function (x) { return x.ref === t.dataset.unmarkDone; });
+        if (!bku || bku.doneById !== currentUser.id) return;
+        bku.doneById = '';
+        bku.doneByName = '';
+        bku.doneAt = '';
+        write(KEYS.bookings, state.bookings);
+        renderApp();
+        toast('Đã hoàn tác xác nhận cho ' + bku.ref + '.');
+      }
+    });
+
+    $('#app-main').addEventListener('change', function (e) {
+      if (e.target.id === 'att-staff') { state.attStaff = e.target.value; renderApp(); }
+      if (e.target.id === 'att-date') { state.attDate = e.target.value; renderApp(); }
+    });
+
+    $('#app-main').addEventListener('input', function (e) {
+      if (e.target.id === 'search-booking') {
+        state.search = e.target.value;
+        renderApp(true);
+      }
+    });
+
+    // Đồng bộ thời gian thực giữa các tab trình duyệt
+    window.addEventListener('storage', function (e) {
+      if (e.key === KEYS.session || e.key === KEYS.users) {
+        state.users = loadStateUsers();
+        var stillValid = checkAccess();
+        if (!stillValid) return;
+        currentUser = stillValid;
+        renderApp();
+      } else if (e.key === KEYS.bookings) {
+        state.bookings = normalizeBookings(read(KEYS.bookings, []));
+        renderApp();
+      } else if (e.key === KEYS.attendance) {
+        var att = read(KEYS.attendance, []);
+        state.attendance = Array.isArray(att) ? att : [];
+        renderApp();
+      }
+    });
+
+    renderApp();
+  })();
+  </script>
+</body>
+</html>

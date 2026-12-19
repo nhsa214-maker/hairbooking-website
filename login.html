@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập — Flora Hair</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap">
+  <style>
+    :root {
+      --bg: #eceee3;
+      --card: #f8f9f4;
+      --shell: #f2f4ea;
+      --white: #ffffff;
+      --ink: #232d21;
+      --ink-soft: #344331;
+      --mute: #5c6659;
+      --line: #cfd5c4;
+      --plum: #6d4c5b;
+      --plum-soft: #f2e8ec;
+      --warn-bg: #f6ebd1;
+      --warn-fg: #7a520d;
+      --err-fg: #842b28;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(109, 76, 91, .12), transparent 36%),
+        radial-gradient(circle at 88% 86%, rgba(35, 45, 33, .1), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    button, input { font-family: inherit; font-size: inherit; }
+
+    .auth-card {
+      width: min(560px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 30px 28px 26px;
+      box-shadow: 0 28px 70px -32px rgba(35, 45, 33, .38);
+    }
+    .head { text-align: center; margin-bottom: 22px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand svg { width: 38px; height: 38px; color: var(--plum); flex-shrink: 0; }
+    .brand-name { font-family: "Playfair Display", Georgia, serif; font-size: 1.45rem; font-weight: 600; line-height: 1.05; }
+    .brand-sub { font-size: .74rem; color: var(--mute); letter-spacing: .04em; }
+    .head h1 {
+      margin: 0 0 6px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .head p { margin: 0; font-size: .88rem; color: var(--mute); }
+
+    .storage-warn {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      border: 1px solid #e5cf9c;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: .83rem;
+      margin-bottom: 16px;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .role-card {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: .16s;
+    }
+    .role-card:hover { border-color: #9ba58d; background: var(--shell); }
+    .role-card[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .role-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--shell);
+      color: var(--ink);
+    }
+    .role-card[aria-pressed="true"] .role-icon {
+      background: rgba(236, 238, 227, .14);
+      color: var(--bg);
+    }
+    .role-title { font-weight: 600; font-size: .92rem; line-height: 1.2; }
+    .role-desc { font-size: .74rem; color: var(--mute); line-height: 1.3; }
+    .role-card[aria-pressed="true"] .role-desc { color: rgba(236, 238, 227, .76); }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--shell);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+    .mode-tab {
+      border: 0;
+      background: transparent;
+      color: var(--mute);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: .15s;
+    }
+    .mode-tab[aria-selected="true"] {
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 2px 8px -4px rgba(35, 45, 33, .3);
+    }
+
+    .panel-note {
+      background: var(--shell);
+      border: 1px solid var(--line);
+      color: var(--mute);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: .83rem;
+      margin: 0 0 16px;
+    }
+
+    .form-grid { display: grid; gap: 13px; }
+    .field-label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 5px; }
+    .field {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: .92rem;
+      outline: none;
+    }
+    .field:focus { border-color: var(--plum); box-shadow: 0 0 0 3px var(--plum-soft); }
+    .pw-wrap { position: relative; }
+    .pw-wrap .field { padding-right: 58px; }
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--mute);
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+    .err { margin: 0; font-size: .83rem; color: var(--err-fg); min-height: 1.15em; }
+    .btn-submit {
+      width: 100%;
+      border: 0;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: .94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-submit:hover { background: var(--ink-soft); }
+
+    .demo-box {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px dashed var(--line);
+    }
+    .demo-title {
+      font-size: .74rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--mute);
+      margin-bottom: 8px;
+    }
+    .demo-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .demo-btn {
+      border: 1px solid var(--line);
+      background: var(--shell);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: .79rem;
+      cursor: pointer;
+      transition: .15s;
+    }
+    .demo-btn:hover { border-color: var(--plum); background: var(--plum-soft); }
+
+    .foot-note {
+      margin: 18px 0 0;
+      text-align: center;
+      font-size: .75rem;
+      color: var(--mute);
+    }
+
+    @media (max-width: 560px) {
+      .auth-card { padding: 24px 18px 20px; }
+      .role-grid { grid-template-columns: 1fr; gap: 8px; }
+      .role-card { flex-direction: row; text-align: left; padding: 10px 12px; }
+      .role-desc { margin-top: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-card">
+    <header class="head">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(0 16 16)" opacity="0.55"/>
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(72 16 16)" opacity="0.64"/>
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(144 16 16)" opacity="0.73"/>
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(216 16 16)" opacity="0.82"/>
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(288 16 16)" opacity="0.91"/>
+          <circle cx="16" cy="16" r="3.4" fill="#f8f9f4"/>
+        </svg>
+        <div style="text-align:left;">
+          <div class="brand-name">Flora Hair</div>
+          <div class="brand-sub">Cổng đăng nhập chung</div>
+        </div>
+      </div>
+      <h1>Bạn là ai?</h1>
+      <p>Chọn đúng vai trò để vào khu vực làm việc hoặc đặt lịch của bạn.</p>
+    </header>
+
+    <div id="storage-warn" class="storage-warn" hidden role="alert">
+      Trình duyệt đang chặn <code>localStorage</code>. Vui lòng tắt chế độ chặn cookie/lưu trữ hoặc mở lại trang bằng Live Server để đăng nhập.
+    </div>
+
+    <div class="role-grid" role="group" aria-label="Chọn vai trò đăng nhập">
+      <button type="button" class="role-card" data-role="customer" aria-pressed="true">
+        <span class="role-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        </span>
+        <span>
+          <span class="role-title">Khách hàng</span><br>
+          <span class="role-desc">Xem dịch vụ &amp; đặt lịch</span>
+        </span>
+      </button>
+
+      <button type="button" class="role-card" data-role="staff" aria-pressed="false">
+        <span class="role-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
+        </span>
+        <span>
+          <span class="role-title">Nhân viên</span><br>
+          <span class="role-desc">Chấm công &amp; khách làm</span>
+        </span>
+      </button>
+
+      <button type="button" class="role-card" data-role="admin" aria-pressed="false">
+        <span class="role-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 20v-6h6v6"/></svg>
+        </span>
+        <span>
+          <span class="role-title">Chủ salon</span><br>
+          <span class="role-desc">Duyệt lịch &amp; quản lý</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Thanh chuyển Đăng nhập / Đăng ký (chỉ hiển thị cho Khách hàng) -->
+    <div id="mode-tabs" class="mode-tabs" role="tablist" aria-label="Tùy chọn khách hàng">
+      <button type="button" class="mode-tab" role="tab" data-mode="login" aria-selected="true">Đăng nhập</button>
+      <button type="button" class="mode-tab" role="tab" data-mode="register" aria-selected="false">Đăng ký tài khoản</button>
+    </div>
+
+    <p id="role-note" class="panel-note" hidden></p>
+
+    <!-- FORM ĐĂNG NHẬP -->
+    <form id="login-form" class="form-grid" novalidate>
+      <div>
+        <label for="l-email" class="field-label">Email</label>
+        <input id="l-email" type="email" class="field" autocomplete="username" placeholder="ten@example.com" required>
+      </div>
+      <div>
+        <label for="l-pass" class="field-label">Mật khẩu</label>
+        <div class="pw-wrap">
+          <input id="l-pass" type="password" class="field" autocomplete="current-password" placeholder="••••••" required>
+          <button type="button" class="pw-toggle" data-toggle-pw="l-pass">Hiện</button>
+        </div>
+      </div>
+      <p id="login-err" class="err" role="alert"></p>
+      <button type="submit" id="login-submit" class="btn-submit">Đăng nhập</button>
+    </form>
+
+    <!-- FORM ĐĂNG KÝ (CHỈ KHÁCH HÀNG) -->
+    <form id="register-form" class="form-grid" novalidate hidden>
+      <div>
+        <label for="r-name" class="field-label">Họ và tên</label>
+        <input id="r-name" type="text" class="field" autocomplete="name" placeholder="Ví dụ: Trần Minh Anh" required>
+      </div>
+      <div>
+        <label for="r-phone" class="field-label">Số điện thoại</label>
+        <input id="r-phone" type="tel" class="field" autocomplete="tel" placeholder="0909 123 456" required>
+      </div>
+      <div>
+        <label for="r-email" class="field-label">Email</label>
+        <input id="r-email" type="email" class="field" autocomplete="email" placeholder="ten@example.com" required>
+      </div>
+      <div>
+        <label for="r-pass" class="field-label">Mật khẩu (tối thiểu 6 ký tự)</label>
+        <div class="pw-wrap">
+          <input id="r-pass" type="password" class="field" autocomplete="new-password" placeholder="Tạo mật khẩu" required>
+          <button type="button" class="pw-toggle" data-toggle-pw="r-pass">Hiện</button>
+        </div>
+      </div>
+      <p id="reg-err" class="err" role="alert"></p>
+      <button type="submit" class="btn-submit">Tạo tài khoản &amp; vào web</button>
+    </form>
+
+    <!-- Gợi ý tài khoản demo theo vai trò đang chọn -->
+    <div id="demo-box" class="demo-box">
+      <div class="demo-title">Điền nhanh tài khoản mẫu (mật khẩu: 123456)</div>
+      <div id="demo-list" class="demo-list"></div>
+    </div>
+
+    <p class="foot-note">Bản demo lưu dữ liệu cục bộ bằng <code>localStorage</code> trên trình duyệt.</p>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var KEYS = {
+      users: 'flora-users',
+      session: 'flora-session',
+      bookings: 'flora-bookings',
+      attendance: 'flora-attendance'
+    };
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var ROLE_LABEL = { customer: 'Khách hàng', staff: 'Nhân viên', admin: 'Chủ salon' };
+
+    var storageOk = true;
+    try {
+      localStorage.setItem('_flora_test', '1');
+      localStorage.removeItem('_flora_test');
+    } catch (e) {
+      storageOk = false;
+    }
+
+    function read(key, fallback) {
+      if (!storageOk) return fallback;
+      try {
+        var raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function write(key, val) {
+      if (!storageOk) return;
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* full */ }
+    }
+
+    // Đồng bộ đúng 5 nhân viên theo team.html (mật khẩu chung: 123456)
+    function seedUsers() {
+      return [
+        { id: 'u-admin-1', name: 'Chủ Flora Hair', email: 'admin@florahair.example', phone: '0909123456', password: '123456', role: 'admin' },
+        { id: 'u-staff-manh', name: 'Minh Anh', email: 'manh@florahair.example', phone: '0901112201', password: '123456', role: 'staff' },
+        { id: 'u-staff-hnam', name: 'Hoàng Nam', email: 'hnam@florahair.example', phone: '0901112202', password: '123456', role: 'staff' },
+        { id: 'u-staff-klinh', name: 'Khánh Linh', email: 'klinh@florahair.example', phone: '0901112203', password: '123456', role: 'staff' },
+        { id: 'u-staff-tkiet', name: 'Tuấn Kiệt', email: 'tkiet@florahair.example', phone: '0901112204', password: '123456', role: 'staff' },
+        { id: 'u-staff-ttruc', name: 'Thanh Trúc', email: 'ttruc@florahair.example', phone: '0901112205', password: '123456', role: 'staff' },
+        { id: 'u-cust-1', name: 'Ngọc Mai', email: 'khach@florahair.example', phone: '0908111222', password: '123456', role: 'customer' }
+      ];
+    }
+    function seedBookings() { return []; }
+    function seedAttendance() { return []; }
+
+    if (storageOk) {
+      if (localStorage.getItem(KEYS.users) === null) write(KEYS.users, seedUsers());
+      if (localStorage.getItem(KEYS.bookings) === null) write(KEYS.bookings, seedBookings());
+      if (localStorage.getItem(KEYS.attendance) === null) write(KEYS.attendance, seedAttendance());
+    } else {
+      document.getElementById('storage-warn').hidden = false;
+    }
+
+    function getUsers() {
+      var list = read(KEYS.users, null);
+      if (!Array.isArray(list) || !list.length) {
+        list = seedUsers();
+        write(KEYS.users, list);
+      }
+      return list;
+    }
+
+    function getValidSession() {
+      var s = read(KEYS.session, null);
+      if (!s || !s.id) return null;
+      var u = getUsers().find(function (x) { return x.id === s.id && x.role === s.role; });
+      if (!u) {
+        if (storageOk) localStorage.removeItem(KEYS.session);
+        return null;
+      }
+      return u;
+    }
+
+    // Nếu đã đăng nhập hợp lệ thì chuyển thẳng tới trang tương ứng
+    var existing = storageOk ? getValidSession() : null;
+    if (existing) {
+      window.location.replace(existing.role === 'customer' ? 'index.html' : 'noibo.html');
+      return;
+    }
+
+    var role = 'customer';
+    var mode = 'login';
+
+    var $ = function (s) { return document.querySelector(s); };
+    var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+    function renderView() {
+      $$('[data-role]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.role === role));
+      });
+
+      var isCustomer = role === 'customer';
+      if (!isCustomer) mode = 'login';
+
+      $('#mode-tabs').hidden = !isCustomer;
+      $$('[data-mode]').forEach(function (btn) {
+        btn.setAttribute('aria-selected', String(btn.dataset.mode === mode));
+      });
+
+      var note = $('#role-note');
+      if (role === 'staff') {
+        note.hidden = false;
+        note.textContent = 'Tài khoản nhân viên do chủ salon cấp. Nếu bạn mới vào làm, vui lòng nhờ chủ salon tạo giúp.';
+      } else if (role === 'admin') {
+        note.hidden = false;
+        note.textContent = 'Khu vực dành riêng cho chủ salon để duyệt lịch, xem chấm công và quản lý tài khoản nhân viên.';
+      } else {
+        note.hidden = true;
+      }
+
+      $('#login-form').hidden = mode !== 'login';
+      $('#register-form').hidden = mode !== 'register';
+      $('#login-submit').textContent = 'Đăng nhập (' + ROLE_LABEL[role] + ')';
+      $('#login-err').textContent = '';
+      $('#reg-err').textContent = '';
+
+      // Render đủ 5 nút điền nhanh cho vai trò nhân viên
+      var demoBox = $('#demo-box');
+      var demoList = $('#demo-list');
+      if (mode === 'register') {
+        demoBox.hidden = true;
+      } else {
+        demoBox.hidden = false;
+        var demos = getUsers().filter(function (u) { return u.role === role; }).slice(0, 5);
+        demoList.innerHTML = demos.map(function (u) {
+          return '<button type="button" class="demo-btn" data-fill-email="' + u.email.replace(/"/g, '&quot;') + '" data-fill-pass="' + u.password.replace(/"/g, '&quot;') + '">' +
+            u.name.replace(/[<>&"]/g, '') + ' · ' + u.email.replace(/[<>&"]/g, '') + '</button>';
+        }).join('') || '<span style="font-size:.8rem;color:var(--mute);">Chưa có tài khoản mẫu cho vai trò này.</span>';
+      }
+    }
+
+    $$('[data-role]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        role = btn.dataset.role;
+        if (role !== 'customer') mode = 'login';
+        renderView();
+      });
+    });
+
+    $$('[data-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        mode = btn.dataset.mode;
+        renderView();
+      });
+    });
+
+    $('#demo-list').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-fill-email]');
+      if (!btn) return;
+      $('#l-email').value = btn.dataset.fillEmail;
+      $('#l-pass').value = btn.dataset.fillPass;
+      $('#login-err').textContent = '';
+    });
+
+    $$('[data-toggle-pw]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var inp = document.getElementById(btn.dataset.togglePw);
+        if (!inp) return;
+        var show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.textContent = show ? 'Ẩn' : 'Hiện';
+      });
+    });
+
+    function saveSessionAndGo(user) {
+      write(KEYS.session, {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone || '',
+        role: user.role
+      });
+      window.location.replace(user.role === 'customer' ? 'index.html' : 'noibo.html');
+    }
+
+    $('#login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!storageOk) { $('#login-err').textContent = 'Trình duyệt đang chặn localStorage.'; return; }
+      var email = $('#l-email').value.trim().toLowerCase();
+      var pass = $('#l-pass').value;
+      if (!email || !pass) {
+        $('#login-err').textContent = 'Vui lòng nhập đầy đủ email và mật khẩu.';
+        return;
+      }
+      var user = getUsers().find(function (u) { return u.email.toLowerCase() === email; });
+      if (!user || user.password !== pass) {
+        $('#login-err').textContent = 'Email hoặc mật khẩu chưa đúng.';
+        return;
+      }
+      if (user.role !== role) {
+        $('#login-err').textContent = 'Tài khoản này thuộc vai trò ' + ROLE_LABEL[user.role] + '. Vui lòng chọn đúng thẻ ở trên.';
+        return;
+      }
+      saveSessionAndGo(user);
+    });
+
+    $('#register-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!storageOk) { $('#reg-err').textContent = 'Trình duyệt đang chặn localStorage.'; return; }
+      var name = $('#r-name').value.trim();
+      var phoneRaw = $('#r-phone').value.trim();
+      var phoneDigits = phoneRaw.replace(/[\s()+-]/g, '');
+      var email = $('#r-email').value.trim().toLowerCase();
+      var pass = $('#r-pass').value;
+
+      if (name.length < 2) { $('#reg-err').textContent = 'Vui lòng nhập họ và tên đầy đủ.'; $('#r-name').focus(); return; }
+      if (!/^\d{10,15}$/.test(phoneDigits)) { $('#reg-err').textContent = 'Số điện thoại cần có 10 đến 15 chữ số.'; $('#r-phone').focus(); return; }
+      if (!EMAIL_RE.test(email)) { $('#reg-err').textContent = 'Vui lòng nhập địa chỉ email hợp lệ.'; $('#r-email').focus(); return; }
+      if (pass.length < 6) { $('#reg-err').textContent = 'Mật khẩu cần tối thiểu 6 ký tự.'; $('#r-pass').focus(); return; }
+
+      var users = getUsers();
+      if (users.some(function (u) { return u.email.toLowerCase() === email; })) {
+        $('#reg-err').textContent = 'Email này đã được đăng ký. Vui lòng chuyển sang tab Đăng nhập.';
+        $('#r-email').focus();
+        return;
+      }
+
+      var newUser = {
+        id: 'u-cust-' + Date.now().toString(36),
+        name: name,
+        email: email,
+        phone: phoneRaw,
+        password: pass,
+        role: 'customer'
+      };
+      users.push(newUser);
+      write(KEYS.users, users);
+      saveSessionAndGo(newUser);
+    });
+
+    renderView();
+  })();
+  </script>
+</body>
+</html>

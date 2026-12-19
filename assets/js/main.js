@@ -1,8 +1,70 @@
 (function () {
   'use strict';
 
+  var AUTH_KEYS = {
+    users: 'flora-users',
+    session: 'flora-session',
+    bookings: 'flora-bookings'
+  };
+
+  var hasLocalStorage = (function () {
+    try {
+      window.localStorage.setItem('_flora_check', '1');
+      window.localStorage.removeItem('_flora_check');
+      return true;
+    } catch (e) {
+      return false;
+    }
+  })();
+
+  function getAuthSession() {
+    if (!hasLocalStorage) return null;
+    try {
+      var rawSession = window.localStorage.getItem(AUTH_KEYS.session);
+      if (!rawSession) return null;
+      var s = JSON.parse(rawSession);
+      if (!s || !s.id || !s.role) return null;
+      var rawUsers = window.localStorage.getItem(AUTH_KEYS.users);
+      if (rawUsers) {
+        var users = JSON.parse(rawUsers);
+        if (Array.isArray(users)) {
+          var found = users.find(function (u) { return u.id === s.id && u.role === s.role; });
+          if (!found) {
+            window.localStorage.removeItem(AUTH_KEYS.session);
+            return null;
+          }
+          return {
+            id: found.id,
+            name: found.name,
+            email: found.email,
+            phone: found.phone || '',
+            role: found.role
+          };
+        }
+      }
+      return s;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Cổng kiểm tra đăng nhập: mọi trang khách yêu cầu đăng nhập tài khoản Khách hàng
+  var activeUser = getAuthSession();
+  if (hasLocalStorage) {
+    if (!activeUser) {
+      document.documentElement.style.visibility = 'hidden';
+      window.location.replace('login.html');
+      return;
+    }
+    if (activeUser.role === 'staff' || activeUser.role === 'admin') {
+      document.documentElement.style.visibility = 'hidden';
+      window.location.replace('noibo.html');
+      return;
+    }
+  }
+
   function afterRestore(fix) {
-    window.addEventListener('pageshow', function (e) { if (!e.persisted) fix(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) fix(); });
   }
 
   var FLORA = {
@@ -63,6 +125,13 @@
       { id: 'colour', label: 'Nhuộm' },
       { id: 'hair', label: 'Tóc' },
       { id: 'shampoo', label: 'Gội đầu' }
+    ],
+    team: [
+      { id: 'manh', userId: 'u-staff-manh', name: 'Minh Anh', img: 'assets/img/team/manh.png' },
+      { id: 'hnam', userId: 'u-staff-hnam', name: 'Hoàng Nam', img: 'assets/img/team/hnam.png' },
+      { id: 'klinh', userId: 'u-staff-klinh', name: 'Khánh Linh', img: 'assets/img/team/klinh.png' },
+      { id: 'tkiet', userId: 'u-staff-tkiet', name: 'Tuấn Kiệt', img: 'assets/img/team/tkiet.png' },
+      { id: 'ttruc', userId: 'u-staff-ttruc', name: 'Thanh Trúc', img: 'assets/img/team/ttruc.png' }
     ]
   };
 
@@ -73,8 +142,7 @@
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   var safeStorage = (function () {
-    var local = null;
-    try { local = window.localStorage; local.getItem('_'); } catch (e) { local = null; }
+    var local = hasLocalStorage ? window.localStorage : null;
     var memory = Object.create(null);
     return {
       getItem: function (key) {
@@ -122,7 +190,8 @@
   }
 
   var hasOwn = function (obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); };
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
   var serviceById = {};
   FLORA.services.forEach(function (s) { serviceById[s.id] = s; });
 
@@ -145,6 +214,11 @@
   function toMin(t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; }
   function hhmm(min) { var h = Math.floor(min / 60); return String(h).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); }
   function dateKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function fmtDateShort(ds) {
+    if (!ds) return '';
+    var p = String(ds).split('-');
+    return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ds;
+  }
 
   var DAY = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
   var MONTH = ['tháng 1', 'tháng 2', 'tháng 3', 'tháng 4', 'tháng 5', 'tháng 6', 'tháng 7', 'tháng 8', 'tháng 9', 'tháng 10', 'tháng 11', 'tháng 12'];
@@ -155,8 +229,11 @@
 
   function slotsFor(date, serviceIds, now) {
     var h = hoursFor(date);
-    if (!h.open || !serviceIds.length) return [];
-    var mins = serviceIds.reduce(function (sum, id) { return sum + serviceById[id].mins; }, 0);
+    if (!h || !h.open || !serviceIds.length) return [];
+    var mins = serviceIds.reduce(function (sum, id) {
+      return sum + (hasOwn(serviceById, id) ? serviceById[id].mins : 0);
+    }, 0);
+    if (mins <= 0) return [];
     var open = toMin(h.open), close = toMin(h.close);
     var isToday = dateKey(now) === dateKey(date);
     var earliest = isToday ? now.getHours() * 60 + now.getMinutes() + 60 : open;
@@ -165,6 +242,163 @@
       if (t >= earliest) out.push(t);
     }
     return out;
+  }
+
+  // ============ THANH TÀI KHOẢN & MODAL "LỊCH CỦA TÔI" (KHÁCH HÀNG) ============
+  var CUST_ST = {
+    pending: { label: 'Chờ duyệt', bg: '#f6ebd1', fg: '#7a520d' },
+    confirmed: { label: 'Đã duyệt', bg: '#dcebe0', fg: '#1f5c35' },
+    cancelled: { label: 'Đã hủy', bg: '#f4dfde', fg: '#842b28' }
+  };
+
+  function getMyBookings() {
+    var all = store.get(AUTH_KEYS.bookings);
+    if (!Array.isArray(all) || !activeUser) return [];
+    return all.filter(function (b) {
+      if (b.userId) return b.userId === activeUser.id;
+      return Boolean(activeUser.email && b.email && b.email.toLowerCase() === activeUser.email.toLowerCase());
+    }).map(function (b) {
+      var st = b.status;
+      if (st === 'in_progress' || st === 'completed') st = 'confirmed';
+      if (!CUST_ST[st]) st = 'pending';
+      return Object.assign({}, b, { status: st });
+    }).sort(function (a, b) {
+      return (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time);
+    });
+  }
+
+  function mountCustomerBar() {
+    if (!activeUser || activeUser.role !== 'customer') return;
+    if (document.getElementById('flora-acc-bar')) return;
+
+    var style = document.createElement('style');
+    style.textContent = [
+      '#flora-acc-bar{position:fixed;bottom:18px;left:18px;z-index:38;display:inline-flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;border-radius:999px;background:rgba(248,249,244,.96);backdrop-filter:blur(8px);border:1px solid #cfd5c4;box-shadow:0 12px 30px -16px rgba(35,45,33,.48);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:#232d21;max-width:calc(100vw - 36px);}',
+      'body.menu-is-open #flora-acc-bar{opacity:0;pointer-events:none;}',
+      '.flora-acc-name{font-weight:600;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+      '.flora-acc-btn{border:1px solid #cfd5c4;background:#eceee3;color:#232d21;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;line-height:1.2;}',
+      '.flora-acc-btn:hover{background:#dfe4d4;}',
+      '.flora-acc-btn-dark{background:#232d21;color:#eceee3;border-color:#232d21;}',
+      '.flora-acc-btn-dark:hover{background:#344331;}',
+      '.flora-acc-count{background:#6d4c5b;color:#fff;border-radius:999px;padding:1px 6px;font-size:11px;font-weight:600;}',
+      '#flora-my-bookings{border:1px solid #cfd5c4;border-radius:20px;padding:0;width:min(620px,calc(100vw - 24px));max-height:85vh;background:#f8f9f4;color:#232d21;box-shadow:0 30px 70px -25px rgba(35,45,33,.55);font-family:"Be Vietnam Pro",system-ui,sans-serif;}',
+      '#flora-my-bookings::backdrop{background:rgba(35,45,33,.48);}',
+      '.fmb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid #cfd5c4;position:sticky;top:0;background:#f8f9f4;}',
+      '.fmb-head h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:1.35rem;font-weight:600;}',
+      '.fmb-body{padding:16px 20px 22px;display:grid;gap:12px;overflow-y:auto;}',
+      '.fmb-card{background:#fff;border:1px solid #dfe4d4;border-radius:14px;padding:14px 16px;display:grid;gap:6px;}',
+      '.fmb-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}',
+      '.fmb-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500;}',
+      '.fmb-meta{font-size:13px;color:#5c6659;}',
+      '.fmb-cancel{border:0;background:#f4dfde;color:#842b28;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:500;cursor:pointer;}',
+      '.fmb-cancel:hover{filter:brightness(.95);}',
+      '.fmb-empty{text-align:center;color:#5c6659;padding:24px 8px;font-size:14px;}',
+      '@media(max-width:480px){#flora-acc-bar{bottom:12px;left:12px;gap:5px;padding:5px 6px 5px 10px;}.flora-acc-name{max-width:74px;font-size:12px;}.flora-acc-btn{padding:5px 9px;font-size:11.5px;}}'
+    ].join('');
+    document.head.appendChild(style);
+
+    var shortName = activeUser.name.trim().split(/\s+/).pop() || activeUser.name;
+    var bar = document.createElement('aside');
+    bar.id = 'flora-acc-bar';
+    bar.setAttribute('aria-label', 'Tài khoản khách hàng');
+    bar.innerHTML =
+      '<span class="flora-acc-name" title="' + esc(activeUser.name) + '">' + esc(shortName) + '</span>' +
+      '<button type="button" class="flora-acc-btn" id="flora-open-mybk">Lịch của tôi <span class="flora-acc-count" id="flora-mybk-cnt" hidden>0</span></button>' +
+      '<button type="button" class="flora-acc-btn flora-acc-btn-dark" id="flora-logout-btn">Đăng xuất</button>';
+    document.body.appendChild(bar);
+
+    var dlg = document.createElement('dialog');
+    dlg.id = 'flora-my-bookings';
+    dlg.innerHTML =
+      '<div class="fmb-head">' +
+        '<div><h2>Lịch hẹn của tôi</h2><div class="fmb-meta">' + esc(activeUser.name) + ' · ' + esc(activeUser.email) + '</div></div>' +
+        '<button type="button" class="flora-acc-btn" id="flora-close-mybk">Đóng</button>' +
+      '</div>' +
+      '<div class="fmb-body" id="flora-mybk-list"></div>';
+    document.body.appendChild(dlg);
+
+    function paintMyBookingsBadge() {
+      var activeCnt = getMyBookings().filter(function (b) { return b.status === 'pending' || b.status === 'confirmed'; }).length;
+      var badge = document.getElementById('flora-mybk-cnt');
+      if (badge) {
+        badge.textContent = String(activeCnt);
+        badge.hidden = activeCnt === 0;
+      }
+    }
+
+    function renderMyBookingsList() {
+      var listEl = document.getElementById('flora-mybk-list');
+      if (!listEl) return;
+      var items = getMyBookings();
+      if (!items.length) {
+        listEl.innerHTML = '<div class="fmb-empty">Bạn chưa có lịch hẹn nào. <a href="book.html" style="color:#232d21;font-weight:600;text-decoration:underline;">Đặt lịch ngay</a></div>';
+        return;
+      }
+      listEl.innerHTML = items.map(function (b) {
+        var st = CUST_ST[b.status] || CUST_ST.pending;
+        var svNames = (b.services || []).map(function (id) {
+          return hasOwn(serviceById, id) ? serviceById[id].name : id;
+        }).join(', ');
+        var canCancel = (b.status === 'pending' || b.status === 'confirmed') && !b.doneById;
+        return '<div class="fmb-card">' +
+          '<div class="fmb-top">' +
+            '<strong>' + esc(b.ref) + '</strong>' +
+            '<span class="fmb-badge" style="background:' + st.bg + ';color:' + st.fg + ';">' + st.label + '</span>' +
+          '</div>' +
+          '<div style="font-size:14px;">' + esc(svNames) + '</div>' +
+          '<div class="fmb-meta">' + fmtDateShort(b.date) + ' · ' + esc(b.time) + ' · <strong>' + money(b.total || 0) + '</strong></div>' +
+          '<div class="fmb-top" style="margin-top:4px;">' +
+            (b.doneByName ? '<span class="fmb-meta" style="color:#6d4c5b;font-weight:500;">Đã thực hiện bởi: ' + esc(b.doneByName) + '</span>' : '<span></span>') +
+            (canCancel ? '<button type="button" class="fmb-cancel" data-cancel-ref="' + esc(b.ref) + '">Hủy lịch</button>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    window.floraOpenMyBookings = function () {
+      renderMyBookingsList();
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.open = true;
+    };
+
+    document.getElementById('flora-open-mybk').addEventListener('click', window.floraOpenMyBookings);
+    document.getElementById('flora-close-mybk').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+    dlg.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-cancel-ref]');
+      if (!btn) return;
+      var ref = btn.dataset.cancelRef;
+      if (!confirm('Bạn chắc chắn muốn hủy lịch hẹn ' + ref + '?')) return;
+      var all = store.get(AUTH_KEYS.bookings);
+      if (!Array.isArray(all)) return;
+      var target = all.find(function (b) { return b.ref === ref; });
+      if (target && !target.doneById && (target.userId === activeUser.id || (target.email && target.email.toLowerCase() === activeUser.email.toLowerCase()))) {
+        target.status = 'cancelled';
+        store.set(AUTH_KEYS.bookings, all);
+        paintMyBookingsBadge();
+        renderMyBookingsList();
+      }
+    });
+
+    document.getElementById('flora-logout-btn').addEventListener('click', function () {
+      store.remove(AUTH_KEYS.session);
+      window.location.replace('login.html');
+    });
+
+    window.addEventListener('storage', function (e) {
+      if (e.key === AUTH_KEYS.bookings) {
+        paintMyBookingsBadge();
+        if (dlg.open) renderMyBookingsList();
+      } else if (e.key === AUTH_KEYS.session || e.key === AUTH_KEYS.users) {
+        var check = getAuthSession();
+        if (!check) window.location.replace('login.html');
+        else if (check.role !== 'customer') window.location.replace('noibo.html');
+      }
+    });
+
+    paintMyBookingsBadge();
+    window._floraPaintMyBkBadge = paintMyBookingsBadge;
   }
 
   // Thanh điều hướng & menu di động
@@ -180,7 +414,7 @@
       menuBtn.setAttribute('aria-expanded', String(open));
       $('[data-icon-open]', menuBtn).classList.toggle('hidden', open);
       $('[data-icon-close]', menuBtn).classList.toggle('hidden', !open);
-      header.classList.toggle('menu-open', open);
+      if (header) header.classList.toggle('menu-open', open);
       document.body.classList.toggle('menu-is-open', open);
     };
     menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
@@ -219,13 +453,13 @@
   function openStatus(now) {
     var today = FLORA.hours[now.getDay()];
     var mins = now.getHours() * 60 + now.getMinutes();
-    if (today.open && mins >= toMin(today.open) && mins < toMin(today.close)) {
+    if (today && today.open && mins >= toMin(today.open) && mins < toMin(today.close)) {
       return { open: true, text: 'Đang mở cửa · đến ' + hhmm(toMin(today.close)) };
     }
     for (var i = 0; i < 8; i++) {
       var d = new Date(now); d.setDate(now.getDate() + i);
       var h = FLORA.hours[d.getDay()];
-      if (!h.open || (i === 0 && mins >= toMin(h.open))) continue;
+      if (!h || !h.open || (i === 0 && mins >= toMin(h.open))) continue;
       var when = i === 0 ? 'hôm nay' : i === 1 ? 'ngày mai' : DAY[d.getDay()];
       return { open: false, text: 'Đã đóng cửa · mở cửa ' + when + ' lúc ' + hhmm(toMin(h.open)) };
     }
@@ -236,7 +470,8 @@
     var status = openStatus(new Date());
     $$('[data-open-now]').forEach(function (el) {
       el.classList.toggle('is-closed', !status.open);
-      $('[data-open-text]', el).textContent = status.text;
+      var txt = $('[data-open-text]', el);
+      if (txt) txt.textContent = status.text;
     });
     var today = new Date().getDay();
     $$('.hours-table tr').forEach(function (tr) {
@@ -289,7 +524,8 @@
         if (match) { count += $$('li', g).length; show(g); }
       });
       var label = cat === 'all' ? '' : ' · ' + FLORA.categories.filter(function (c) { return c.id === cat; })[0].label;
-      $('[data-services-count]', services).textContent = count + ' dịch vụ' + label;
+      var countEl = $('[data-services-count]', services);
+      if (countEl) countEl.textContent = count + ' dịch vụ' + label;
     };
     chips.forEach(function (c) { c.addEventListener('click', function () { setServiceFilter(c.getAttribute('data-filter')); }); });
     var wanted = params.get('category');
@@ -310,7 +546,8 @@
           card.hidden = !match;
           if (match) { n++; show(card); }
         });
-        $('[data-team-count]', teamWrap).textContent = n + ' chuyên viên';
+        var teamCount = $('[data-team-count]', teamWrap);
+        if (teamCount) teamCount.textContent = n + ' chuyên viên';
       });
     });
   }
@@ -379,81 +616,92 @@
       if (e.key === SAVED_KEY) { saved = readSaved(); paintSaved(); applyGallery(); }
     });
 
-    var showLook = function (i) {
-      var list = visibleItems();
-      if (!list.length) return;
-      current = (i + list.length) % list.length;
-      var card = list[current];
-      var lookId = card.getAttribute('data-look');
-      var look = FLORA.looks.filter(function (l) { return l.id === lookId; })[0];
-      var cardImg = $('img', card);
-      var img = $('[data-lightbox-img]', dialog);
-      img.src = (cardImg && cardImg.getAttribute('src')) || (look && look.img) || '';
-      img.alt = look ? look.title : '';
-      $('[data-lightbox-title]', dialog).textContent = look ? look.title : '';
-      var catObj = look && FLORA.lookCategories.filter(function (c) { return c.id === look.cat; })[0];
-      $('[data-lightbox-cat]', dialog).textContent = catObj ? catObj.label : '';
-      $('[data-lightbox-index]', dialog).textContent = current + 1;
-      $('[data-lightbox-total]', dialog).textContent = list.length;
-      var book = $('[data-lightbox-book]', dialog);
-      var cardLink = $('a[href*="book.html"]', card);
-      book.href = (cardLink && cardLink.getAttribute('href')) || (look && look.service ? 'book.html?service=' + encodeURIComponent(look.service) : 'book.html');
-      book.textContent = 'Đặt lịch';
-    };
+    if (dialog) {
+      var showLook = function (i) {
+        var list = visibleItems();
+        if (!list.length) return;
+        current = (i + list.length) % list.length;
+        var card = list[current];
+        var lookId = card.getAttribute('data-look');
+        var look = FLORA.looks.filter(function (l) { return l.id === lookId; })[0];
+        var cardImg = $('img', card);
+        var img = $('[data-lightbox-img]', dialog);
+        img.src = (cardImg && cardImg.getAttribute('src')) || (look && look.img) || '';
+        img.alt = look ? look.title : '';
+        $('[data-lightbox-title]', dialog).textContent = look ? look.title : '';
+        var catObj = look && FLORA.lookCategories.filter(function (c) { return c.id === look.cat; })[0];
+        $('[data-lightbox-cat]', dialog).textContent = catObj ? catObj.label : '';
+        $('[data-lightbox-index]', dialog).textContent = current + 1;
+        $('[data-lightbox-total]', dialog).textContent = list.length;
+        var book = $('[data-lightbox-book]', dialog);
+        var cardLink = $('a[href*="book.html"]', card);
+        book.href = (cardLink && cardLink.getAttribute('href')) || (look && look.service ? 'book.html?service=' + encodeURIComponent(look.service) : 'book.html');
+        book.textContent = 'Đặt lịch';
+      };
 
-    $$('[data-look-open]', gallery).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        opener = btn;
-        showLook(visibleItems().indexOf(btn.closest('[data-look]')));
-        dialog.showModal();
+      $$('[data-look-open]', gallery).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          opener = btn;
+          showLook(visibleItems().indexOf(btn.closest('[data-look]')));
+          dialog.showModal();
+        });
       });
-    });
-    $('[data-lightbox-prev]', dialog).addEventListener('click', function () { showLook(current - 1); });
-    $('[data-lightbox-next]', dialog).addEventListener('click', function () { showLook(current + 1); });
-    $('[data-lightbox-close]', dialog).addEventListener('click', function () { dialog.close(); });
-    dialog.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); showLook(current - 1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); showLook(current + 1); }
-    });
-    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', function () { if (opener) opener.focus(); });
+      $('[data-lightbox-prev]', dialog).addEventListener('click', function () { showLook(current - 1); });
+      $('[data-lightbox-next]', dialog).addEventListener('click', function () { showLook(current + 1); });
+      $('[data-lightbox-close]', dialog).addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); showLook(current - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); showLook(current + 1); }
+      });
+      dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', function () { if (opener) opener.focus(); });
+    }
 
     paintSaved();
     applyGallery();
   }
 
   // Trang Đặt lịch (4 bước: 1 Dịch vụ -> 3 Ngày & giờ -> 4 Thông tin -> 5 Xác nhận)
-  var DETAILS_KEY = 'flora-details';
-  function readDetails() {
-    var raw = store.get(DETAILS_KEY);
-    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { if (raw !== null) store.remove(DETAILS_KEY); return null; }
-    var ok = function (v, max) { return typeof v === 'string' && v.length <= max ? v : ''; };
-    var details = { name: ok(raw.name, 80), email: ok(raw.email, 120), phone: ok(raw.phone, 30) };
-    if (details.email && !EMAIL.test(details.email)) details.email = '';
-    if (!details.name && !details.email && !details.phone) { store.remove(DETAILS_KEY); return null; }
-    return details;
-  }
-
   var booking = $('[data-booking]');
   if (booking) {
     var form = $('#booking-form', booking);
     var state = { step: 1, date: null, slot: null };
     var stepEls = $$('[data-step]', form);
     var back = $('[data-back]', form), next = $('[data-next]', form);
-    var selected = function () { return $$('input[name="services"]:checked', form).map(function (i) { return i.value; }); };
-    var totalMins = function () { return selected().reduce(function (s, id) { return s + serviceById[id].mins; }, 0); };
+    var selected = function () {
+      return $$('input[name="services"]:checked', form)
+        .filter(function (i) { return hasOwn(serviceById, i.value); })
+        .map(function (i) { return i.value; });
+    };
+    var totalMins = function () {
+      return selected().reduce(function (s, id) { return s + serviceById[id].mins; }, 0);
+    };
 
     $$('input[name="services"]', form).forEach(function (input) {
       var item = input.closest('li');
-      var service = serviceById[input.value];
-      if (!service) { item.hidden = true; return; }
-      var price = $('.option-body .flex > .text-sm', item);
+      var service = hasOwn(serviceById, input.value) ? serviceById[input.value] : null;
+      if (!service) { if (item) item.hidden = true; return; }
+      var price = item && $('.option-body .flex > .text-sm', item);
       if (price) price.textContent = money(service.price);
     });
     $$('fieldset', form).forEach(function (fieldset) {
       var inputs = $$('input[name="services"]', fieldset);
       if (inputs.length) fieldset.hidden = !inputs.some(function (input) { return hasOwn(serviceById, input.value); });
     });
+
+    // Tự điền thông tin từ tài khoản đang đăng nhập
+    function fillFromAccount() {
+      if (!activeUser) return;
+      if (form.elements.name) form.elements.name.value = activeUser.name || '';
+      if (form.elements.email) form.elements.email.value = activeUser.email || '';
+      if (form.elements.phone) form.elements.phone.value = activeUser.phone || '';
+      if (form.elements.remember) {
+        form.elements.remember.checked = false;
+        var wrap = form.elements.remember.closest('label');
+        if (wrap && wrap.querySelectorAll('input').length === 1) wrap.hidden = true;
+      }
+    }
+    fillFromAccount();
 
     var setError = function (name, msg) {
       var el = $('[data-error="' + name + '"]', form);
@@ -464,7 +712,10 @@
 
     var preService = params.get('service');
     if (preService && hasOwn(serviceById, preService)) {
-      var preInput = form.querySelector('input[value="' + CSS.escape(preService) + '"]');
+      var escapedPre = (typeof CSS !== 'undefined' && CSS.escape)
+        ? CSS.escape(preService)
+        : preService.replace(/["\\]/g, '\\$&');
+      var preInput = form.querySelector('input[value="' + escapedPre + '"]');
       if (preInput) {
         preInput.checked = true;
         var targetCard = preInput.closest('li') || preInput;
@@ -475,14 +726,6 @@
           preInput.focus({ preventScroll: true });
         });
       }
-    }
-
-    var remembered = readDetails();
-    if (remembered) {
-      form.elements.name.value = remembered.name;
-      form.elements.email.value = remembered.email;
-      form.elements.phone.value = remembered.phone;
-      form.elements.remember.checked = true;
     }
 
     var paintSummary = function () {
@@ -512,7 +755,8 @@
           '</span><span class="font-display text-xl">' + d.getDate() + '</span><span class="text-xs">' + MONTH[d.getMonth()] + '</span></button>';
       }
       list.innerHTML = html;
-      if (!state.date || $('[data-date="' + dateKey(state.date) + '"]', list).disabled) { state.date = firstOpen; state.slot = null; }
+      var curBtn = state.date ? $('[data-date="' + dateKey(state.date) + '"]', list) : null;
+      if (!curBtn || curBtn.disabled) { state.date = firstOpen; state.slot = null; }
       $$('[data-date]', list).forEach(function (b) {
         b.setAttribute('aria-pressed', String(Boolean(state.date) && b.getAttribute('data-date') === dateKey(state.date)));
         b.addEventListener('click', function () {
@@ -604,13 +848,50 @@
 
     var confirm = function () {
       var f = form.elements;
-      if (f.remember.checked) store.set(DETAILS_KEY, { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() });
-      else store.remove(DETAILS_KEY);
+      var ids = selected();
+      var ref = makeRef(state.date);
+
+      var savedBk = store.get(AUTH_KEYS.bookings);
+      if (!Array.isArray(savedBk)) savedBk = [];
+      savedBk.unshift({
+        ref: ref,
+        userId: activeUser ? activeUser.id : '',
+        customer: f.name.value.trim(),
+        phone: f.phone.value.trim(),
+        email: f.email.value.trim(),
+        services: ids,
+        date: dateKey(state.date),
+        time: hhmm(state.slot),
+        mins: totalMins(),
+        total: ids.reduce(function (sum, id) { return sum + serviceById[id].price; }, 0),
+        status: 'pending',
+        notes: f.notes ? f.notes.value.trim() : '',
+        doneById: '',
+        doneByName: '',
+        doneAt: ''
+      });
+      store.set(AUTH_KEYS.bookings, savedBk);
+      if (window._floraPaintMyBkBadge) window._floraPaintMyBkBadge();
+
       var done = $('[data-booking-done]', booking);
       $('[data-done-name]', done).textContent = f.name.value.trim().split(/\s+/).pop();
-      $('[data-done-summary]', done).textContent = selected().map(function (id) { return serviceById[id].name; }).join(', ') + ' vào ' + longDate(state.date) + ' lúc ' + hhmm(state.slot) + '.';
-      $('[data-done-ref]', done).textContent = makeRef(state.date);
+      $('[data-done-summary]', done).textContent = ids.map(function (id) { return serviceById[id].name; }).join(', ') + ' vào ' + longDate(state.date) + ' lúc ' + hhmm(state.slot) + '.';
+      $('[data-done-ref]', done).textContent = ref;
       $('[data-done-email]', done).textContent = f.email.value.trim();
+
+      if (!done.querySelector('[data-open-mybk-inline]')) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'text-link text-sm';
+        btn.style.marginTop = '12px';
+        btn.setAttribute('data-open-mybk-inline', '1');
+        btn.textContent = 'Xem trong Lịch của tôi';
+        btn.addEventListener('click', function () {
+          if (window.floraOpenMyBookings) window.floraOpenMyBookings();
+        });
+        done.appendChild(btn);
+      }
+
       $('.steps', booking).hidden = true;
       $('[data-booking-main]', booking).hidden = true;
       done.hidden = false;
@@ -624,7 +905,10 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate(state.step)) {
-        if (state.step === 1) $('input[name="services"]', form).focus();
+        if (state.step === 1) {
+          var firstSvc = $('input[name="services"]', form);
+          if (firstSvc) firstSvc.focus();
+        }
         return;
       }
       if (state.step === 5) confirm(); else go(state.step + 1);
@@ -632,10 +916,7 @@
     back.addEventListener('click', function () { go(state.step - 1); });
     $('[data-restart]', booking).addEventListener('click', function () {
       form.reset();
-      if (remembered || store.get(DETAILS_KEY)) {
-        var d = readDetails();
-        if (d) { form.elements.name.value = d.name; form.elements.email.value = d.email; form.elements.phone.value = d.phone; form.elements.remember.checked = true; }
-      }
+      fillFromAccount();
       state = { step: 1, date: null, slot: null };
       $('.steps', booking).hidden = false;
       $('[data-booking-main]', booking).hidden = false;
@@ -647,122 +928,42 @@
     afterRestore(paintSummary);
   }
 
-  // Đăng ký bản tin ở chân trang
-  $$('[data-newsletter]').forEach(function (nf) {
-    nf.addEventListener('submit', function (e) {
+  // Đăng ký nhận bản tin (footer)
+  $$('[data-newsletter]').forEach(function (nlForm) {
+    nlForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var input = nf.elements.email, err = $('[data-error="email"]', nf), v = input.value.trim();
-      var msg = !v ? 'Vui lòng nhập email.' : !EMAIL.test(v) ? 'Vui lòng nhập email hợp lệ, ví dụ ten@vidu.com.' : '';
-      err.textContent = msg;
-      if (msg) { input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+      var input = nlForm.elements.email || $('input[name="email"]', nlForm);
+      if (!input) return;
+      var msg = $('[data-newsletter-msg], [data-newsletter-error], [data-newsletter-note]', nlForm) ||
+        (nlForm.parentElement && $('[role="status"], [role="alert"]', nlForm.parentElement));
+      var email = input.value.trim();
+      if (!EMAIL.test(email)) {
+        input.setAttribute('aria-invalid', 'true');
+        if (msg) msg.textContent = 'Vui lòng nhập email hợp lệ.';
+        input.focus();
+        return;
+      }
       input.removeAttribute('aria-invalid');
-      nf.reset();
-      $('[data-newsletter-success]', nf).hidden = false;
+      if (msg) msg.textContent = 'Cảm ơn bạn đã đăng ký nhận tin từ Flora Hair!';
+      nlForm.reset();
     });
   });
-})();
 
-/* ---------- Về đầu trang ---------- */
-(function () {
-  'use strict';
-  if (document.querySelector('.back-to-top')) return;
-
-  var btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'back-to-top';
-  btn.setAttribute('aria-label', 'Về đầu trang');
-  btn.title = 'Về đầu trang';
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
-  document.body.appendChild(btn);
-
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var AVOID = '[data-toast], #toast, .toast, [data-back-to-top-avoid]';
-  var queued = false;
-
-  function isShown(el) {
-    var cs = window.getComputedStyle(el);
-    return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.05;
-  }
-
-  function lift() {
-    var offset = 0, vw = window.innerWidth, vh = window.innerHeight;
-    Array.prototype.forEach.call(document.querySelectorAll(AVOID), function (el) {
-      if (!isShown(el)) return;
-      var r = el.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      if (r.bottom > vh - 140 && r.right > vw - 96 && r.top < vh) offset = Math.max(offset, vh - r.top + 4);
-    });
-    btn.style.setProperty('--btt-lift', offset + 'px');
-  }
-
-  var inlineLinks = Array.prototype.filter.call(document.querySelectorAll('a'), function (a) {
-    return /back to top|về đầu trang/i.test(a.textContent);
-  });
-  function inlineLinkInView() {
-    return inlineLinks.some(function (a) {
-      var r = a.getBoundingClientRect();
-      return r.width > 0 && r.top < window.innerHeight && r.bottom > 0;
+  // Nút về đầu trang
+  var topBtn = $('.back-to-top');
+  if (topBtn) {
+    var toggleTop = function () { topBtn.classList.toggle('is-visible', window.scrollY > 400); };
+    window.addEventListener('scroll', toggleTop, { passive: true });
+    toggleTop();
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   }
 
-  function coversHideZone() {
-    var b = btn.getBoundingClientRect();
-    return Array.prototype.some.call(document.querySelectorAll('[data-back-to-top-hide]'), function (el) {
-      var pos = window.getComputedStyle(el).position;
-      if (pos !== 'sticky' && pos !== 'fixed') return false;
-      var r = el.getBoundingClientRect();
-      return r.width > 0 && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
-    });
-  }
+  // Tự động cập nhật năm bản quyền
+  var yearNow = String(new Date().getFullYear());
+  $$('[data-year]').forEach(function (el) { el.textContent = yearNow; });
 
-  function update() {
-    queued = false;
-    btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.9 && !inlineLinkInView() && !coversHideZone());
-    lift();
-  }
-  function schedule() {
-    if (queued) return;
-    queued = true;
-    window.requestAnimationFrame(update);
-  }
-
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  document.addEventListener('transitionrun', function (e) { if (e.target !== btn) schedule(); }, true);
-  document.addEventListener('transitionend', function (e) { if (e.target !== btn) schedule(); }, true);
-  update();
-
-  function focusTop() {
-    var target = document.getElementById('main') || document.querySelector('main');
-    if (!target) return;
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-    target.classList.add('back-to-top-target');
-    target.focus({ preventScroll: true });
-  }
-
-  btn.addEventListener('click', function () {
-    if (reduceMotion.matches) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      focusTop();
-      return;
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    var done = false;
-    function finish() {
-      if (done) return;
-      done = true;
-      window.removeEventListener('scrollend', finish);
-      focusTop();
-    }
-    if ('onscrollend' in window) window.addEventListener('scrollend', finish);
-    window.setTimeout(finish, 1500);
-  });
-})();
-
-/* ---------- Năm bản quyền chân trang ---------- */
-(function () {
-  'use strict';
-  Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) {
-    el.textContent = String(new Date().getFullYear());
-  });
+  // Gắn thanh tài khoản khách hàng (tên, Lịch của tôi, Đăng xuất)
+  mountCustomerBar();
 })();
